@@ -194,6 +194,105 @@ footer{margin-top:40px;text-align:center;font-size:.88rem;color:var(--muted)}
   html{scroll-behavior:auto}
   .marquee div,.spin,.blink{animation:none}
 }
+
+/* ===== Ajuste: linguagem visual do windowmaker.org =====
+   Desktop ardósia liso, conteúdo numa única janela cinza centralizada,
+   barra de título preta fina, logotipo preto/branco e Dock à direita. */
+body{
+  background:#52566f;
+  font-family:Helvetica,Arial,Verdana,sans-serif;
+  padding-right:70px;
+}
+html[data-theme="dark"] body{background:#333644}
+a{color:#2f4e6e;text-decoration:underline}
+html[data-theme="dark"] a{color:#a9c6e8}
+.wrap{
+  max-width:900px;margin:14px auto 34px;padding:0 26px 44px;
+  background:#aaaaaa;color:#111;
+  border:1px solid #000;
+  box-shadow:inset 1px 1px 0 #e8e8e8,inset -1px -1px 0 #555,
+             0 10px 34px rgba(0,0,0,.45);
+}
+html[data-theme="dark"] .wrap{background:#2e2e38;color:#f0f0f4}
+.wm-titlebar{
+  margin:0 -26px 6px;background:linear-gradient(180deg,#3a3a3a,#000);
+  color:#fff;font-weight:700;font-size:.82rem;text-align:center;
+  padding:5px 34px;position:relative;letter-spacing:.02em;
+}
+.wm-titlebar .wm-btn{
+  position:absolute;top:3px;width:18px;height:18px;line-height:16px;
+  background:linear-gradient(180deg,#8a8a8a,#4a4a4a);color:#fff;
+  border:1px solid #000;box-shadow:inset 1px 1px 0 #d8d8d8;
+  font-size:.72rem;text-align:center;
+}
+.wm-titlebar .wm-btn.l{left:5px}.wm-titlebar .wm-btn.r{right:5px}
+.netscape{display:none}
+.clip{display:none}
+.dock{right:0;top:0;transform:none;gap:0}
+.dock a,.dock button{
+  width:64px;height:64px;border:1px solid #000;border-top:0;
+  background:linear-gradient(180deg,#c9c9c9,#8f8f8f);
+  box-shadow:inset 1px 1px 0 #f2f2f2,inset -1px -1px 0 #555;
+}
+.dock .clock{background:linear-gradient(180deg,#3a3a3a,#101018)}
+.dock a img{width:44px;height:44px}
+.museum{grid-template-columns:1fr 1.12fr;padding-top:16px}
+.logo-blocks{
+  grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  font-family:Helvetica,Arial,sans-serif;
+}
+.logo-blocks .tag{display:none}
+.logo-blocks span{
+  background:none;color:#000;padding:0;margin:0;
+  font-size:clamp(2rem,5.4vw,3.3rem);font-weight:800;letter-spacing:-.02em;
+  text-shadow:2px 3px 3px rgba(0,0,0,.35);
+}
+.logo-blocks span:nth-of-type(3),.logo-blocks span:nth-of-type(4){color:#fff}
+.logo-blocks img{width:58px;height:58px;margin:0;order:-1}
+.welcome h1{color:#111}
+html[data-theme="dark"] .welcome h1{color:#fff}
+.welcome h1 .rule{border-color:#111}
+html[data-theme="dark"] .welcome h1 .rule{border-color:#fff}
+.counter{color:#333}
+html[data-theme="dark"] .counter{color:#c9c9d4}
+.win{box-shadow:none;margin:26px 0}
+.win-title{
+  background:linear-gradient(180deg,#3a3a3a,#000);justify-content:center;
+  font-size:.85rem;padding:5px 34px;position:relative;text-align:center;
+}
+.win-title .box{position:absolute;left:5px;width:16px;height:16px;
+  background:linear-gradient(180deg,#8a8a8a,#4a4a4a)}
+.win-title::after{
+  content:"×";position:absolute;right:5px;width:16px;height:16px;line-height:15px;
+  background:linear-gradient(180deg,#8a8a8a,#4a4a4a);color:#fff;
+  border:1px solid #000;box-shadow:inset 1px 1px 0 #d8d8d8;font-size:.72rem;
+}
+.win-title small{position:absolute;right:30px;margin:0}
+.os2 .win-title,.mirc .win-title,.orkut .win-title{
+  background:linear-gradient(180deg,#3a3a3a,#000)}
+.win-body{background:transparent;border:0;padding:16px 4px 4px}
+.win-body>h2:first-child{
+  font-family:Helvetica,Arial,sans-serif;text-transform:none;
+  font-size:1.65rem;color:#000}
+html[data-theme="dark"] .win-body>h2:first-child{color:#fff}
+.card{background:#b4b4b4;color:#111}
+.tile{background:linear-gradient(180deg,#d6d6d6,#9a9a9a)}
+table.retro th{background:#9a9a9a;color:#111}
+details.faq{background:#b4b4b4;color:#111}
+.orkut{background:transparent}
+.scrap{background:#c4c4c4;color:#111}
+.icq-card{background:#c4c4c4;color:#111}
+footer{color:#222}
+html[data-theme="dark"] footer{color:#c9c9d4}
+.seal{background:#b4b4b4;color:#111}
+@media (max-width:900px){
+  body{padding-right:0}
+  .wrap{margin:0 auto 64px;padding:0 16px 36px}
+  .wm-titlebar{margin:0 -16px 6px}
+  .dock{top:auto;bottom:0;left:0;right:0;flex-direction:row}
+  .dock a,.dock button{width:52px;height:52px;border-top:1px solid #000}
+  .museum{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -201,6 +300,7 @@ footer{margin-top:40px;text-align:center;font-size:.88rem;color:var(--muted)}
 <a class="clip" href="#inicio" title="Clip — back to the top"><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/logo/big-wm.svg" alt="Big WindowMaker logo"></a>
 
 <nav class="dock" aria-label="Dock">
+  <a class="dock-logo" href="#inicio" title="Home"><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/logo/big-wm.svg" alt="Big WindowMaker"></a>
   <span class="clock" id="dock-clock" title="Clock and Calendar">--:--<br>--/--</span>
   <a href="#download" title="Download RC 3">💾</a>
   <a href="#exposicoes" title="Features">🖼️</a>
@@ -208,27 +308,13 @@ footer{margin-top:40px;text-align:center;font-size:.88rem;color:var(--muted)}
   <a href="#howto" title="How-to: download, flash, install">📖</a>
   <a href="#changelog" title="Changelog">📼</a>
   <a href="#contato" title="Community and contact">🌸</a>
+  <a href="../" hreflang="pt-BR" title="Versão em português">🇧🇷</a>
   <button id="theme-btn" type="button" title="Light / dark theme" aria-label="Toggle light and dark theme">🌗</button>
 </nav>
 
-<header class="netscape">
-  <div class="row">
-    <button class="ns-btn" type="button" onclick="history.back()"><b>◀</b>Back</button>
-    <button class="ns-btn" type="button" onclick="history.forward()"><b>▶</b>Forward</button>
-    <a class="ns-btn" href="#inicio"><b>🏠</b>Home</a>
-    <button class="ns-btn" type="button" onclick="location.reload()"><b>↻</b>Reload</button>
-    <a class="ns-btn" href="#vitrine"><b>🖼️</b>Images</a>
-    <a class="ns-btn" href="#download"><b>📂</b>Open</a>
-    <button class="ns-btn" type="button" onclick="window.print()"><b>🖨️</b>Print</button>
-    <a class="ns-btn" href="#faq"><b>🔍</b>Find</a>
-    <span class="location"><label for="loc">Location:</label>
-      <input id="loc" value="https://big-windowmaker.github.io/en/" readonly></span>
-    <a class="ns-btn" href="../" hreflang="pt-BR" title="Versão em português"><b>🇧🇷</b>PT</a>
-    <span class="ns-n" aria-hidden="true">N</span>
-  </div>
-</header>
 
 <main class="wrap" id="inicio">
+  <div class="wm-titlebar"><span class="wm-btn l">□</span>Big WindowMaker: Home<span class="wm-btn r">×</span></div>
 
   <!-- ===== Museu ===== -->
   <section class="museum" aria-label="Welcome">
