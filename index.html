@@ -3,921 +3,645 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Big WindowMaker — O passado encontra o futuro | RC 3</title>
-<meta name="description" content="O Window Maker como desktop completo sobre o BigLinux: sessões X11 e Wayland, Dock, Clip, WMake Zones, leveza de verdade. Baixe a RC 3, veja o how-to, o changelog e fale com a comunidade.">
-<meta property="og:title" content="Big WindowMaker RC 3 — O passado encontra o futuro">
-<meta property="og:description" content="Window Maker completo no X11 e no Wayland, sobre o BigLinux. Cerca de 300 MiB de memória. Do Brasil para o mundo.">
-<meta property="og:image" content="https://raw.githubusercontent.com/big-windowmaker/.github/main/profile/images/rc1-x11-menu.png">
-<meta name="theme-color" content="#2b2b3a">
+<title>Big WindowMaker: o Window Maker como desktop completo</title>
+<meta name="description" content="O Window Maker como desktop completo sobre o BigLinux, com sessões X11 e Wayland. Cerca de 300 MiB de memória. Baixe a ISO RC 3 e veja como instalar.">
+<link rel="canonical" href="https://big-windowmaker.github.io/">
 <link rel="alternate" hreflang="pt-BR" href="https://big-windowmaker.github.io/">
 <link rel="alternate" hreflang="en" href="https://big-windowmaker.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://big-windowmaker.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Big WindowMaker">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://big-windowmaker.github.io/">
+<meta property="og:title" content="Big WindowMaker: o Window Maker como desktop completo">
+<meta property="og:description" content="X11 e Wayland com a mesma cara, sobre o BigLinux, com cerca de 300 MiB de memória.">
+<meta property="og:image" content="https://raw.githubusercontent.com/big-windowmaker/.github/main/profile/images/rc1-x11-menu.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="Sessão X11 do Big WindowMaker com o menu raiz, o Dock, o Clip e o Dock com Abas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#52566f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2c3a" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/logo/big-wm.svg">
+<link rel="preconnect" href="https://raw.githubusercontent.com">
 <style>
-:root{
-  --bg:#d4d4d4; --bg2:#c0c0c0; --panel:#c8c8c8; --paper:#f4f4f4;
-  --ink:#14141c; --muted:#3d3d4a; --title1:#2b2b3a; --title2:#565670;
-  --bevel-l:#ffffff; --bevel-m:#e8e8e8; --bevel-d:#555560; --bevel-dd:#1c1c24;
-  --os2:#007a87; --icq:#00a651; --icq2:#7ac142; --orkut:#5b8fd6; --orkut-bg:#d9e6f7;
-  --rosa:#e75480; --mirc-blue:#00007f; --term:#0a0f0a; --term-ink:#7dff8a;
-  --accent:#0b6e2f; --warn:#8a5a00; --link:#0b3d91;
-  --shadow:0 18px 40px rgba(0,0,0,.28);
+:root {
+  color-scheme: light dark;
+  --desk: #52566f;
+  --face: #aaa;
+  --face-top: #c4c4c4;
+  --face-bottom: #8e8e8e;
+  --well: #c6c6c6;
+  --light: #e8e8e8;
+  --dark: #555;
+  --rule: #8a8a8a;
+  --ink: #000;
+  --link: #1a3b5c;
+  --visited: #43285f;
+  --logo-first: #000;
+  --logo-second: #fff;
+  --tile: min(64px, 100vh / 9);
+  --bevel: inset 1px 1px 0 var(--light), inset -1px -1px 0 var(--dark);
+  --sunken: inset 1px 1px 0 var(--dark), inset -1px -1px 0 var(--light);
 }
-html[data-theme="dark"]{
-  --bg:#23232c; --bg2:#1c1c22; --panel:#2c2c36; --paper:#26262f;
-  --ink:#f0f0f4; --muted:#c9c9d4; --title1:#101018; --title2:#3a3a52;
-  --bevel-l:#5a5a6e; --bevel-m:#444455; --bevel-d:#101016; --bevel-dd:#000;
-  --orkut-bg:#24344d; --link:#9cc2ff; --accent:#7ac142; --warn:#ffcf6e;
-  --shadow:0 18px 40px rgba(0,0,0,.6);
+@media (prefers-color-scheme: dark) {
+  :root {
+    --desk: #2a2c3a;
+    --face: #3a3a3d;
+    --face-top: #56565a;
+    --face-bottom: #38383b;
+    --well: #29292b;
+    --light: #6e6e73;
+    --dark: #1a1a1c;
+    --rule: #5c5c60;
+    --ink: #e6e6e6;
+    --link: #a3c8ec;
+    --visited: #cbb5e8;
+    --logo-first: #a9a9ad;
+  }
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0; color:var(--ink);
-  font:16px/1.55 Verdana,Geneva,Tahoma,sans-serif;
-  background:
-    repeating-conic-gradient(rgba(0,0,0,.045) 0% 25%, transparent 0% 50%) 0 0/6px 6px,
-    linear-gradient(180deg,var(--bg),var(--bg2));
-  padding-right:76px;
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font: 1rem/1.45 "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
 }
-a{color:var(--link)}
-img{max-width:100%;height:auto;display:block}
-h1,h2,h3{font-family:"Arial Narrow","Helvetica Neue Condensed",Arial,sans-serif;letter-spacing:-.01em;line-height:1.05}
-:focus-visible{outline:3px solid var(--icq2);outline-offset:2px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 18px 70px}
-.bevel{background:var(--panel);border:2px solid;border-color:var(--bevel-l) var(--bevel-d) var(--bevel-d) var(--bevel-l);box-shadow:inset 1px 1px 0 var(--bevel-m),inset -1px -1px 0 var(--bevel-dd)}
-.btn{display:inline-block;padding:10px 18px;font-weight:700;text-decoration:none;color:var(--ink);
-  background:var(--panel);border:2px solid;border-color:var(--bevel-l) var(--bevel-d) var(--bevel-d) var(--bevel-l);
-  box-shadow:inset 1px 1px 0 var(--bevel-m),inset -1px -1px 0 var(--bevel-dd);cursor:pointer;font:inherit}
-.btn:active{border-color:var(--bevel-d) var(--bevel-l) var(--bevel-l) var(--bevel-d)}
-.btn-big{background:linear-gradient(180deg,#8ee06a,#4da72e);color:#0c2b05;font-size:1.15rem;padding:14px 26px}
-.btn-black{background:#111;color:#fff;border-color:#666 #000 #000 #666;letter-spacing:.08em}
-code,kbd{font-family:"Courier New",monospace;background:rgba(0,0,0,.12);padding:1px 5px}
-html[data-theme="dark"] code,html[data-theme="dark"] kbd{background:rgba(255,255,255,.14)}
-kbd{border:1px solid var(--bevel-d);border-bottom-width:3px;border-radius:3px;white-space:nowrap}
-pre.term{background:var(--term);color:var(--term-ink);padding:14px;overflow:auto;font:14px/1.5 "Courier New",monospace;border:2px inset var(--bevel-d)}
-pre.term code{background:none;color:inherit;padding:0}
+a { color: var(--link); }
+a:visited { color: var(--visited); }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+img { max-width: 100%; }
+h2, h3 { line-height: 1.2; }
+h2 { margin: 0 0 1rem; font-size: 1.6rem; }
+h3 { margin: 2rem 0 .75rem; font-size: 1.125rem; }
+p, ul, ol { margin: 0 0 1rem; max-width: 44rem; }
+ul, ol { padding-left: 1.75rem; }
+li { margin-bottom: .35rem; }
+code, pre { font-family: "DejaVu Sans Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: .875em; }
+kbd { font: inherit; font-weight: bold; }
+code { overflow-wrap: anywhere; }
+pre {
+  margin: .5rem 0 1rem;
+  padding: .75rem;
+  overflow-x: auto;
+  background: var(--well);
+  box-shadow: var(--sunken);
+}
+pre code { font-size: inherit; overflow-wrap: normal; }
 
-/* ===== Netscape bar ===== */
-.netscape{position:sticky;top:0;z-index:60;background:var(--panel);border-bottom:2px solid var(--bevel-d);
-  box-shadow:inset 0 1px 0 var(--bevel-l);padding:6px 10px}
-.netscape .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:1120px;margin:0 auto}
-.ns-btn{font-size:.72rem;text-align:center;padding:4px 8px;min-width:52px;color:var(--ink);text-decoration:none;
-  background:var(--panel);border:2px solid;border-color:var(--bevel-l) var(--bevel-d) var(--bevel-d) var(--bevel-l);cursor:pointer;font-family:inherit}
-.ns-btn b{display:block;font-size:1rem;line-height:1}
-.location{flex:1;min-width:180px;display:flex;gap:6px;align-items:center;font-size:.85rem}
-.location input{flex:1;padding:6px 8px;font-family:"Courier New",monospace;border:2px inset var(--bevel-d);background:#fff;color:#111;min-width:0}
-.ns-n{font:700 30px Georgia,serif;background:#1a2a6b;color:#fff;padding:2px 12px;border:2px solid;border-color:var(--bevel-l) var(--bevel-d) var(--bevel-d) var(--bevel-l)}
+.drawings { display: none; }
+.skip { position: absolute; left: -99rem; z-index: 3; padding: .5rem 1rem; background: var(--face); }
+.skip:focus { left: 0; }
 
-/* ===== Museum header ===== */
-.museum{display:grid;grid-template-columns:190px 1fr 1.15fr;gap:26px;padding:34px 0 8px;align-items:start}
-.logo-blocks{font-family:"Courier New",monospace;font-weight:700;font-size:1.05rem;line-height:1.25}
-.logo-blocks span{display:inline-block;background:#111;color:#fff;padding:2px 8px;margin:2px 0;letter-spacing:.04em}
-.logo-blocks .tag{background:none;color:var(--ink);padding:0}
-.logo-blocks img{width:74px;height:74px;margin-top:14px}
-.board{background:repeating-linear-gradient(180deg,#26221f 0 22px,#171410 22px 24px);color:#f5f1e8;
-  border:10px solid #e8e8e8;outline:2px solid #999;box-shadow:var(--shadow);padding:22px 24px;
-  font-family:"Arial Narrow",Arial,sans-serif}
-.board h2{margin:0 0 12px;font-size:1.35rem;letter-spacing:.06em}
-.board table{width:100%;border-collapse:collapse;font-weight:700;letter-spacing:.05em}
-.board td{padding:3px 0}.board td:last-child{text-align:right}
-.board .free{margin-top:16px;font-size:1.25rem;font-weight:700;letter-spacing:.06em}
-.welcome h1{font-size:clamp(2.6rem,6vw,4.4rem);margin:0;text-transform:uppercase}
-.welcome h1 .rule{display:block;border-top:5px solid var(--ink);border-bottom:5px solid var(--ink);padding:2px 0}
-.welcome p{font-size:.98rem}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
-.counter{margin-top:16px;font-size:.8rem;color:var(--muted)}
-.counter .digits{display:inline-flex;gap:2px;vertical-align:middle;margin:0 6px}
-.counter .digits i{font:700 1rem "Courier New",monospace;font-style:normal;background:#111;color:#7dff8a;padding:2px 5px;border:1px solid #555}
-.marquee{margin:26px 0 6px;background:#000;color:#fff;overflow:hidden;border:2px solid;border-color:var(--bevel-d) var(--bevel-l) var(--bevel-l) var(--bevel-d)}
-.marquee div{display:inline-block;white-space:nowrap;padding:7px 0;font:700 .95rem "Courier New",monospace;animation:roll 26s linear infinite}
-.marquee b:nth-child(4n+1){color:#ffff55}.marquee b:nth-child(4n+2){color:#55ffff}
-.marquee b:nth-child(4n+3){color:#ff55ff}.marquee b:nth-child(4n){color:#55ff55}
-@keyframes roll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* Window Maker chrome: title bar, raised frame, resize bar */
+.window {
+  width: min(880px, 100% - 2 * (var(--tile) + 1rem));
+  margin: 1rem auto 3rem;
+  background: var(--face);
+  border: 1px solid #000;
+  box-shadow: var(--bevel), 0 6px 16px rgb(0 0 0 / .45);
+}
+.titlebar {
+  display: flex;
+  background: linear-gradient(#3a3a3a, #000 60%);
+  border-bottom: 1px solid #000;
+  color: #fff;
+  font-size: .8125rem;
+  font-weight: bold;
+  line-height: 1.375rem;
+  text-align: center;
+}
+.titlebar > * { box-shadow: inset 1px 1px 0 #777, inset -1px -1px 0 #222; }
+.titlebar > :not(.name) { display: grid; flex: 0 0 1.375rem; place-items: center; }
+.titlebar svg { width: 60%; aspect-ratio: 1; fill: none; stroke: #fff; stroke-width: 1.6; }
+.titlebar .name { flex: 1; min-width: 0; overflow: hidden; border: solid #000; border-width: 0 1px; white-space: nowrap; }
+.resizebar { display: flex; height: 9px; border-top: 1px solid #000; }
+.resizebar i { flex: 1; box-shadow: var(--bevel); }
+.resizebar i:not(:nth-child(2)) { flex: 0 0 28px; }
 
-/* ===== Windows (Window Maker) ===== */
-.win{margin:34px 0;box-shadow:var(--shadow)}
-.win-title{display:flex;align-items:center;gap:10px;color:#fff;padding:7px 10px;
-  background:linear-gradient(180deg,var(--title2),var(--title1));font-weight:700}
-.win-title .box{width:16px;height:16px;flex:none;background:var(--panel);border:2px solid;border-color:var(--bevel-l) var(--bevel-d) var(--bevel-d) var(--bevel-l)}
-.win-title small{margin-left:auto;font-weight:400;opacity:.85}
-.win-body{background:var(--paper);padding:20px 22px;border:2px solid;border-top:0;border-color:var(--bevel-m) var(--bevel-d) var(--bevel-d) var(--bevel-m)}
-.win-body>h2:first-child{margin-top:0;font-size:2rem;text-transform:uppercase}
-.os2 .win-title{background:linear-gradient(180deg,#00a3b4,var(--os2))}
-.pedestal{background:#fff;padding:14px 14px 34px;box-shadow:0 30px 34px -18px rgba(0,0,0,.55);border:1px solid #ccc}
-.pedestal figcaption{color:#333;font-size:.88rem;text-align:center;padding-top:12px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
-.tabs .btn[aria-pressed="true"]{background:linear-gradient(180deg,var(--title2),var(--title1));color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:var(--panel);border:2px solid;border-color:var(--bevel-l) var(--bevel-d) var(--bevel-d) var(--bevel-l);
-  box-shadow:inset 1px 1px 0 var(--bevel-m),inset -1px -1px 0 var(--bevel-dd);padding:14px}
-.card h3{margin:.55rem 0 .35rem;font-size:1.22rem}
-.card p{margin:0;font-size:.92rem}
-.tile{width:64px;height:64px;display:grid;place-items:center;font-size:32px;background:linear-gradient(145deg,#e9e9f2,#9a9ab0);
-  border:2px solid;border-color:var(--bevel-l) var(--bevel-d) var(--bevel-d) var(--bevel-l)}
-.timeline{margin-top:22px;border-top:4px solid var(--muted);position:relative;padding-top:10px;
-  display:flex;justify-content:space-between;font:700 .8rem "Courier New",monospace;color:var(--muted)}
-.timeline b{color:var(--ink)}
-.timeline .cursor{position:absolute;right:2%;top:-13px;background:linear-gradient(180deg,#eee,#999);border:2px solid #666;padding:0 7px;color:#111}
+header { padding: 1.25rem 2rem 1.5rem; }
+h1 { margin: 0; font-size: clamp(1.6rem, 7.4vw, 3rem); line-height: 1.1; letter-spacing: -.02em; }
+h1 a, h1 a:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: .25em;
+  color: var(--logo-second);
+  text-decoration: none;
+  text-shadow: 0 .06em .08em rgb(0 0 0 / .45);
+}
+h1 img { width: 1.3em; height: 1.3em; }
+h1 b { color: var(--logo-first); }
+main, footer { padding: 0 2rem; }
+section { margin-bottom: 3.5rem; }
+footer { padding-bottom: 1rem; font-size: .875rem; }
 
-/* ===== mIRC ===== */
-.mirc{font-family:"Courier New",monospace;font-size:.92rem}
-.mirc .win-title{background:linear-gradient(180deg,#3a6fd8,#123a8a)}
-.mirc-main{display:grid;grid-template-columns:1fr 170px;min-height:300px}
-.mirc-log{background:#fff;color:#111;padding:14px;overflow:auto;max-height:380px}
-.mirc-log p{margin:0 0 7px}
-.mirc-log .ts{color:#777}.mirc-log .sys{color:var(--icq)}
-.nick-a{color:var(--mirc-blue);font-weight:700}.nick-b{color:#009300;font-weight:700}
-.nick-c{color:#9c009c;font-weight:700}.nick-d{color:#c40000;font-weight:700}
-.mirc-users{background:#eef2ff;color:#111;border-left:2px solid #bbb;padding:12px;font-size:.88rem}
-.mirc-users ul{list-style:none;margin:0;padding:0}.mirc-users li{padding:2px 0}
-.mirc-form{display:flex;gap:8px;padding:10px;background:var(--panel);border-top:2px solid var(--bevel-d)}
-.mirc-form input{flex:1;padding:9px;font-family:"Courier New",monospace;border:2px inset var(--bevel-d);min-width:0}
-.note{font-size:.82rem;color:var(--muted)}
+/* Dock */
+.dock { position: fixed; top: 0; right: 0; z-index: 2; }
+.dock a, .tile, .stage .dockapps img, .stage .clip {
+  background: linear-gradient(135deg, var(--face-top), var(--face-bottom));
+  border: 1px solid #000;
+  box-shadow: var(--bevel);
+}
+.dock a { display: block; position: relative; width: var(--tile); height: var(--tile); color: var(--ink); }
+.dock a:hover { filter: brightness(1.12); }
+.dock a:focus-visible { outline: 3px solid #000; outline-offset: -3px; box-shadow: inset 0 0 0 5px #fff; }
+.dock a:focus-visible::after {
+  content: attr(aria-label);
+  position: absolute;
+  top: 25%;
+  right: calc(100% + 6px);
+  padding: .2rem .5rem;
+  border: 1px solid #000;
+  background: #fff;
+  color: #000;
+  font-size: .8125rem;
+  white-space: nowrap;
+}
+.dock img, .dock svg { display: block; width: 78%; height: 78%; margin: 11%; }
 
-/* ===== tables / changelog / faq ===== */
-table.retro{width:100%;border-collapse:collapse;font-size:.94rem}
-table.retro th,table.retro td{border:1px solid var(--bevel-d);padding:8px 10px;text-align:left;vertical-align:top}
-table.retro th{background:var(--panel)}
-.sha{word-break:break-all;font-family:"Courier New",monospace;font-size:.86rem}
-.era{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-bottom:2px groove var(--bevel-d)}
-.era:last-child{border-bottom:0}
-.era .plate{background:#111;color:#fff;text-align:center;padding:10px 6px;font-family:"Arial Narrow",Arial,sans-serif;
-  text-transform:uppercase;font-weight:700;align-self:start;position:relative}
-.era .plate small{display:block;font-weight:400;text-transform:none}
-.era h3{margin:0 0 4px;font-size:1.3rem}.era p{margin:0;font-size:.94rem}
-.here{display:inline-block;background:var(--rosa);color:#fff;font:700 .72rem Verdana,sans-serif;padding:2px 8px;margin-top:6px;transform:rotate(-3deg)}
-details.faq{background:var(--panel);border:2px solid;border-color:var(--bevel-l) var(--bevel-d) var(--bevel-d) var(--bevel-l);margin:0 0 10px}
-details.faq summary{cursor:pointer;font-weight:700;padding:11px 14px}
-details.faq .a{padding:0 14px 13px;font-size:.94rem}
-ol.steps>li{margin-bottom:14px}
-.warn{border-left:8px solid var(--warn);padding:10px 14px;background:rgba(255,190,0,.14)}
+/* Hero: the finished scene is the default; the script plays it once */
+.hero { position: relative; margin: 0 0 2.5rem; padding: 4px; border: 1px solid #000; box-shadow: var(--bevel); }
+.stage { container-type: inline-size; position: relative; overflow: hidden; aspect-ratio: 5 / 2.95; border: 1px solid #000; background: var(--desk); }
+.stage > * { position: absolute; }
+.stage .app, .stage .menu, .stage .terminal { border: 1px solid #000; box-shadow: .5cqw .7cqw 1.4cqw rgb(0 0 0 / .45); }
+.stage .titlebar { font-size: 1.6cqw; line-height: 2.7cqw; }
+.stage .titlebar > :not(.name) { flex-basis: 2.7cqw; }
+.stage .app { left: 27cqw; top: 4cqw; width: 53cqw; }
+.stage .capture { position: relative; overflow: hidden; aspect-ratio: 684 / 593; background: #aaa; }
+.stage .capture img { position: absolute; top: -10.8%; left: -43.6%; width: 187.2%; max-width: none; height: auto; }
+.stage .dockapps { top: 0; right: 0; }
+.stage .dockapps img, .stage .clip { display: block; width: 7.4cqw; height: 7.4cqw; padding: .7cqw; }
+.stage .clip { left: 0; top: 0; }
+.stage .menu { left: 3cqw; top: 14cqw; width: 21cqw; background: #aaa; color: #000; font-size: 1.7cqw; line-height: 3.1cqw; }
+.stage .menu > * { display: flex; justify-content: space-between; padding: 0 1cqw; border-bottom: 1px solid #000; box-shadow: inset 1px 1px 0 #e8e8e8, inset -1px -1px 0 #555; }
+.stage .menu > :last-child { border-bottom: 0; }
+.stage .menu b, .stage .menu .picked { background: #000; color: #fff; box-shadow: inset 1px 1px 0 #777; }
+.stage .terminal { left: 6cqw; bottom: 4cqw; width: 37cqw; }
+.stage .terminal code { display: block; padding: 1cqw 1.2cqw 2.4cqw; background: #111; color: #ddd; font-size: 1.5cqw; white-space: nowrap; }
+.stage .cursor { display: inline-block; width: .6em; height: 1.1em; background: #ddd; vertical-align: text-bottom; }
+.stage .caption { right: 9cqw; bottom: 2.6cqw; color: #fff; font-size: 1.9cqw; font-weight: bold; }
+.anim .app { transition: transform .7s cubic-bezier(.2, .8, .3, 1), opacity .4s; }
+.anim .dockapps img, .anim .clip { transition: transform .5s ease-out, opacity .3s; }
+.anim .dockapps img:nth-child(2) { transition-delay: .12s; }
+.anim .dockapps img:nth-child(3) { transition-delay: .24s; }
+.anim .dockapps img:nth-child(4) { transition-delay: .36s; }
+.anim .dockapps img:nth-child(5) { transition-delay: .48s; }
+.anim .dockapps img:nth-child(6) { transition-delay: .6s; }
+.anim .menu, .anim .terminal, .anim .caption { transition: opacity .3s; }
+.anim:not(.show-window) .app { opacity: 0; transform: scale(.6); }
+.anim:not(.show-dock) .dockapps img { opacity: 0; transform: translateX(100%); }
+.anim:not(.show-dock) .clip { opacity: 0; transform: translateX(-100%); }
+.anim:not(.show-menu) .menu, .anim:not(.show-terminal) .terminal, .anim:not(.show-caption) .caption { opacity: 0; }
+.anim:not(.show-pick) .menu .picked { background: none; color: inherit; box-shadow: inset 1px 1px 0 #e8e8e8, inset -1px -1px 0 #555; }
+.anim.show-terminal .cursor { animation: blink 1s step-end 5; }
+@keyframes blink { 50% { opacity: 0; } }
+.hero button {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid #000;
+  background: var(--face);
+  box-shadow: var(--bevel);
+  color: var(--ink);
+  cursor: pointer;
+}
+.hero button svg { display: block; width: 14px; margin: auto; fill: currentColor; }
+.hero.playing .play, .hero:not(.playing) .stop { display: none; }
 
-/* ===== Orkut / ICQ / guestbook ===== */
-.orkut{background:var(--orkut-bg)}
-.orkut .win-title{background:linear-gradient(180deg,#8db8ec,var(--orkut))}
-.scrap{background:var(--paper);border:1px solid var(--orkut);border-radius:14px;padding:14px 16px;margin:0 0 12px}
-.scrap b{color:var(--orkut)}
-.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700;color:#fff;background:var(--rosa)}
-.badge.green{background:var(--icq)}.badge.blue{background:var(--orkut)}
-.icq-card{display:flex;gap:14px;align-items:center;background:var(--paper);border:2px solid var(--icq2);border-radius:14px;padding:14px}
-.flower{font-size:42px;line-height:1;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
-.guestbook input,.guestbook textarea{width:100%;padding:9px;margin:4px 0 10px;border:2px inset var(--bevel-d);font:inherit;background:#fff;color:#111}
-footer{margin-top:40px;text-align:center;font-size:.88rem;color:var(--muted)}
-.seals{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
-.seal{font:700 .72rem "Courier New",monospace;border:2px solid;border-color:var(--bevel-l) var(--bevel-d) var(--bevel-d) var(--bevel-l);
-  background:var(--panel);color:var(--ink);padding:5px 9px}
-.spin{display:inline-block;animation:spin 3.5s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.blink{animation:blink 1.2s steps(2) infinite}
-@keyframes blink{50%{opacity:0}}
+/* Content */
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0 1.5rem; }
+.button, .button:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 48px;
+  padding: .25rem 1.25rem;
+  border: 1px solid #000;
+  background: linear-gradient(var(--face-top), var(--face));
+  box-shadow: var(--bevel);
+  color: var(--ink);
+  font-weight: bold;
+  text-decoration: none;
+}
+.button svg { width: 32px; height: 32px; margin-left: -.4rem; }
+.button:hover { filter: brightness(1.08); }
+.button:active { box-shadow: var(--sunken); }
+.note { max-width: 44rem; padding: .75rem 1rem; background: var(--well); box-shadow: var(--sunken); }
 
-/* ===== Dock ===== */
-.dock{position:fixed;right:6px;top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:5px}
-.dock a,.dock button{width:64px;height:64px;display:grid;place-items:center;text-decoration:none;color:var(--ink);
-  background:linear-gradient(145deg,#ececf4,#9a9ab0);border:2px solid;border-color:var(--bevel-l) var(--bevel-d) var(--bevel-d) var(--bevel-l);
-  font-size:26px;cursor:pointer;font-family:inherit;padding:0}
-.dock .clock{font:700 .78rem "Courier New",monospace;text-align:center;line-height:1.25;background:linear-gradient(145deg,#2b2b3a,#101018);color:#7dff8a}
-.dock a:hover,.dock button:hover{filter:brightness(1.12)}
-.clip{position:fixed;left:8px;top:64px;z-index:70;width:64px;height:64px;display:grid;place-items:center;
-  background:linear-gradient(145deg,#ececf4,#9a9ab0);border:2px solid;border-color:var(--bevel-l) var(--bevel-d) var(--bevel-d) var(--bevel-l)}
-.clip img{width:46px;height:46px}
-@media (max-width:900px){
-  body{padding-right:0;padding-bottom:74px}
-  .museum{grid-template-columns:1fr}
-  .mirc-main{grid-template-columns:1fr}.mirc-users{display:none}
-  .era{grid-template-columns:1fr}
-  .dock{top:auto;bottom:5px;right:5px;left:5px;transform:none;flex-direction:row;justify-content:center;overflow-x:auto}
-  .dock a,.dock button{width:52px;height:52px;font-size:21px;flex:none}
-  .clip{display:none}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .marquee div,.spin,.blink{animation:none}
-}
+table { width: 100%; border-collapse: collapse; margin: 0 0 1rem; }
+th, td { padding: .45rem 1rem .45rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+thead th { font-size: .875rem; }
+.files td:first-child { overflow-wrap: anywhere; }
+.files :is(th, td):last-child { padding-right: 0; text-align: right; white-space: nowrap; }
 
-/* ===== Ajuste: linguagem visual do windowmaker.org =====
-   Desktop ardósia liso, conteúdo numa única janela cinza centralizada,
-   barra de título preta fina, logotipo preto/branco e Dock à direita. */
-body{
-  background:#52566f;
-  font-family:Helvetica,Arial,Verdana,sans-serif;
-  padding-right:70px;
-}
-html[data-theme="dark"] body{background:#333644}
-a{color:#2f4e6e;text-decoration:underline}
-html[data-theme="dark"] a{color:#a9c6e8}
-.wrap{
-  max-width:900px;margin:14px auto 34px;padding:0 26px 44px;
-  background:#aaaaaa;color:#111;
-  border:1px solid #000;
-  box-shadow:inset 1px 1px 0 #e8e8e8,inset -1px -1px 0 #555,
-             0 10px 34px rgba(0,0,0,.45);
-}
-html[data-theme="dark"] .wrap{background:#2e2e38;color:#f0f0f4}
-.wm-titlebar{
-  margin:0 -26px 6px;background:linear-gradient(180deg,#3a3a3a,#000);
-  color:#fff;font-weight:700;font-size:.82rem;text-align:center;
-  padding:5px 34px;position:relative;letter-spacing:.02em;
-}
-.wm-titlebar .wm-btn{
-  position:absolute;top:3px;width:18px;height:18px;line-height:16px;
-  background:linear-gradient(180deg,#8a8a8a,#4a4a4a);color:#fff;
-  border:1px solid #000;box-shadow:inset 1px 1px 0 #d8d8d8;
-  font-size:.72rem;text-align:center;
-}
-.wm-titlebar .wm-btn.l{left:5px}.wm-titlebar .wm-btn.r{right:5px}
-.netscape{display:none}
-.clip{display:none}
-.dock{right:0;top:0;transform:none;gap:0}
-.dock a,.dock button{
-  width:64px;height:64px;border:1px solid #000;border-top:0;
-  background:linear-gradient(180deg,#c9c9c9,#8f8f8f);
-  box-shadow:inset 1px 1px 0 #f2f2f2,inset -1px -1px 0 #555;
-}
-.dock .clock{background:linear-gradient(180deg,#3a3a3a,#101018)}
-.dock a img{width:44px;height:44px}
-.museum{grid-template-columns:1fr 1.12fr;padding-top:16px}
-.logo-blocks{
-  grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
-  font-family:Helvetica,Arial,sans-serif;
-}
-.logo-blocks .tag{display:none}
-.logo-blocks span{
-  background:none;color:#000;padding:0;margin:0;
-  font-size:clamp(2rem,5.4vw,3.3rem);font-weight:800;letter-spacing:-.02em;
-  text-shadow:2px 3px 3px rgba(0,0,0,.35);
-}
-.logo-blocks span:nth-of-type(3),.logo-blocks span:nth-of-type(4){color:#fff}
-.logo-blocks img{width:58px;height:58px;margin:0;order:-1}
-.welcome h1{color:#111}
-html[data-theme="dark"] .welcome h1{color:#fff}
-.welcome h1 .rule{border-color:#111}
-html[data-theme="dark"] .welcome h1 .rule{border-color:#fff}
-.counter{color:#333}
-html[data-theme="dark"] .counter{color:#c9c9d4}
-.win{box-shadow:none;margin:26px 0}
-.win-title{
-  background:linear-gradient(180deg,#3a3a3a,#000);justify-content:center;
-  font-size:.85rem;padding:5px 34px;position:relative;text-align:center;
-}
-.win-title .box{position:absolute;left:5px;width:16px;height:16px;
-  background:linear-gradient(180deg,#8a8a8a,#4a4a4a)}
-.win-title::after{
-  content:"×";position:absolute;right:5px;width:16px;height:16px;line-height:15px;
-  background:linear-gradient(180deg,#8a8a8a,#4a4a4a);color:#fff;
-  border:1px solid #000;box-shadow:inset 1px 1px 0 #d8d8d8;font-size:.72rem;
-}
-.win-title small{position:absolute;right:30px;margin:0}
-.os2 .win-title,.mirc .win-title,.orkut .win-title{
-  background:linear-gradient(180deg,#3a3a3a,#000)}
-.win-body{background:transparent;border:0;padding:16px 4px 4px}
-.win-body>h2:first-child{
-  font-family:Helvetica,Arial,sans-serif;text-transform:none;
-  font-size:1.65rem;color:#000}
-html[data-theme="dark"] .win-body>h2:first-child{color:#fff}
-.card{background:#b4b4b4;color:#111}
-.tile{background:linear-gradient(180deg,#d6d6d6,#9a9a9a)}
-table.retro th{background:#9a9a9a;color:#111}
-details.faq{background:#b4b4b4;color:#111}
-.orkut{background:transparent}
-.scrap{background:#c4c4c4;color:#111}
-.icq-card{background:#c4c4c4;color:#111}
-footer{color:#222}
-html[data-theme="dark"] footer{color:#c9c9d4}
-.seal{background:#b4b4b4;color:#111}
-@media (max-width:900px){
-  body{padding-right:0}
-  .wrap{margin:0 auto 64px;padding:0 16px 36px}
-  .wm-titlebar{margin:0 -16px 6px}
-  .dock{top:auto;bottom:0;left:0;right:0;flex-direction:row}
-  .dock a,.dock button{width:52px;height:52px;border-top:1px solid #000}
-  .museum{grid-template-columns:1fr}
-}
+.features { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2.25rem; max-width: none; padding: 0; list-style: none; }
+.features li { display: grid; grid-template-columns: 48px 1fr; column-gap: .9rem; align-content: start; margin: 0; }
+.features .tile { grid-row: span 2; width: 48px; height: 48px; padding: 5px; }
+.features h3 { margin: 0 0 .2rem; font-size: 1rem; }
+.features p { margin: 0; font-size: .9375rem; }
 
-/* ===== Hero animado: desktop Big WindowMaker + ainda mais windowmaker.org ===== */
-.marquee,.counter{display:none}
-.museum{grid-template-columns:1fr}
-.hero-anim{
-  position:relative;overflow:hidden;border:1px solid #000;
-  background:#52566f;aspect-ratio:16/8.2;min-height:270px;
-  box-shadow:inset 1px 1px 0 #e8e8e8,inset -1px -1px 0 #333,
-             0 8px 26px rgba(0,0,0,.4);
-  font-family:Helvetica,Arial,sans-serif;
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 2rem; }
+.shots figure { margin: 0; }
+.shots img { display: block; width: 100%; height: auto; border: 1px solid #000; box-shadow: 3px 5px 7px rgb(0 0 0 / .45); }
+.shots figcaption { margin-top: .75rem; font-size: .875rem; font-style: italic; text-align: center; }
+
+.changelog { display: grid; grid-template-columns: 9rem 1fr; gap: .9rem 1.25rem; margin: 0 0 1rem; }
+.changelog dt { font-weight: bold; }
+.changelog time { display: block; font-size: .875rem; font-weight: normal; }
+.changelog dd { margin: 0; max-width: 40rem; }
+
+details { max-width: 44rem; margin-bottom: .6rem; }
+summary { padding: .2rem 0; cursor: pointer; font-weight: bold; }
+details > p { margin-left: 1.1rem; }
+
+@media (max-width: 720px) {
+  :root { --tile: calc(100vw / 9); }
+  html { scroll-padding-bottom: calc(var(--tile) + 1rem); }
+  body { padding-bottom: var(--tile); }
+  .window { width: 100%; margin: 0; border-width: 0 0 1px; }
+  header { padding: 1rem 1rem 1.25rem; }
+  main, footer { padding-inline: 1rem; }
+  section { margin-bottom: 2.75rem; }
+  .dock { top: auto; bottom: 0; left: 0; display: flex; }
+  .dock a:focus-visible::after { top: auto; right: auto; bottom: calc(100% + 6px); left: 0; }
+  .dock a:nth-child(n+5):focus-visible::after { right: 0; left: auto; }
+  .features, .shots { grid-template-columns: 1fr; }
+  .changelog { grid-template-columns: 1fr; gap: .15rem; }
+  .changelog dd { margin-bottom: .9rem; }
+  .stage { aspect-ratio: 1 / 1.12; }
+  .stage .titlebar { font-size: 3.6cqw; line-height: 5.6cqw; }
+  .stage .titlebar > :not(.name) { flex-basis: 5.6cqw; }
+  .stage .app { left: 4cqw; top: 16cqw; width: 78cqw; }
+  .stage .dockapps img, .stage .clip { width: 13.5cqw; height: 13.5cqw; padding: 1.4cqw; }
+  .stage .menu { left: 2cqw; top: 53cqw; width: 48cqw; font-size: 3.9cqw; line-height: 6.6cqw; }
+  .stage .menu > * { padding: 0 2cqw; }
+  .stage .terminal { display: none; }
+  .stage .caption { right: 12cqw; bottom: 2.6cqw; font-size: 3.7cqw; }
 }
-.ha-window{
-  position:absolute;left:6%;top:9%;width:74%;
-  background:#aaa;border:1px solid #000;
-  box-shadow:inset 1px 1px 0 #eee,inset -1px -1px 0 #555,6px 8px 18px rgba(0,0,0,.45);
-  animation:ha-open 14s ease-in-out infinite;transform-origin:20% 0;
-}
-.ha-title{
-  background:linear-gradient(180deg,#3a3a3a,#000);color:#fff;
-  font-weight:700;font-size:.8rem;text-align:center;padding:4px 26px;position:relative;
-}
-.ha-title i{position:absolute;top:2px;width:15px;height:15px;line-height:14px;font-style:normal;
-  background:linear-gradient(180deg,#8a8a8a,#4a4a4a);border:1px solid #000;
-  box-shadow:inset 1px 1px 0 #d8d8d8;font-size:.65rem}
-.ha-title i.l{left:4px}.ha-title i.r{right:4px}
-.ha-window img{display:block;width:100%;height:auto}
-.ha-term{
-  background:#101018;color:#7ee787;font-family:"Courier New",monospace;
-  font-size:.78rem;padding:5px 9px;white-space:nowrap;overflow:hidden;
-}
-.ha-term b{animation:ha-blink 1s steps(1) infinite;font-weight:400}
-.ha-dock{position:absolute;right:0;top:0;display:flex;flex-direction:column}
-.ha-dock span{
-  width:52px;height:52px;display:grid;place-items:center;font-size:1.45rem;
-  background:linear-gradient(180deg,#c9c9c9,#8f8f8f);border:1px solid #000;border-top:0;
-  box-shadow:inset 1px 1px 0 #f2f2f2,inset -1px -1px 0 #555;
-  animation:ha-dockin 14s ease-in-out infinite;
-}
-.ha-dock span img{width:38px;height:38px}
-.ha-dock span:nth-child(2){animation-delay:.15s}.ha-dock span:nth-child(3){animation-delay:.3s}
-.ha-dock span:nth-child(4){animation-delay:.45s}.ha-dock span:nth-child(5){animation-delay:.6s}
-.ha-dock span:nth-child(6){animation-delay:.75s}
-.ha-clip{
-  position:absolute;left:10px;top:10px;width:52px;height:52px;display:grid;place-items:center;
-  font-size:1.4rem;background:linear-gradient(180deg,#c9c9c9,#8f8f8f);
-  border:1px solid #000;box-shadow:inset 1px 1px 0 #f2f2f2,inset -1px -1px 0 #555;
-  animation:ha-dockin 14s ease-in-out infinite;
-}
-.ha-menu{
-  position:absolute;right:64px;top:16%;width:172px;background:#aaa;color:#111;
-  border:1px solid #000;box-shadow:inset 1px 1px 0 #eee,inset -1px -1px 0 #555,
-  5px 6px 14px rgba(0,0,0,.45);font-size:.82rem;
-  animation:ha-menu 14s ease-in-out infinite;
-}
-.ha-menu b{display:block;background:linear-gradient(180deg,#3a3a3a,#000);color:#fff;
-  text-align:center;padding:4px;font-size:.8rem}
-.ha-menu span{display:block;padding:4px 10px}
-.ha-menu span.hl{animation:ha-hl 14s steps(1) infinite}
-.ha-caption{
-  position:absolute;left:6%;bottom:4%;color:#fff;font-weight:700;font-size:.85rem;
-  text-shadow:1px 2px 3px rgba(0,0,0,.7);animation:ha-cap 14s ease-in-out infinite;
-}
-@keyframes ha-open{
-  0%{transform:scale(.55);opacity:0}8%{transform:scale(1.02);opacity:1}
-  12%,88%{transform:scale(1);opacity:1}96%,100%{transform:scale(.96);opacity:0}
-}
-@keyframes ha-dockin{
-  0%{transform:translateX(60px);opacity:0}10%,90%{transform:none;opacity:1}
-  97%,100%{transform:translateX(60px);opacity:0}
-}
-@keyframes ha-menu{
-  0%,18%{opacity:0;transform:translateY(-8px)}26%,74%{opacity:1;transform:none}
-  82%,100%{opacity:0;transform:translateY(-8px)}
-}
-@keyframes ha-hl{
-  0%,30%{background:transparent;color:#111}38%,58%{background:#000;color:#fff}
-  66%,100%{background:transparent;color:#111}
-}
-@keyframes ha-blink{50%{opacity:0}}
-@keyframes ha-cap{0%,55%{opacity:0}68%,92%{opacity:1}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){
-  .ha-window,.ha-dock span,.ha-clip,.ha-menu,.ha-caption,.ha-term b{animation:none}
-}
-.welcome h1{font-family:Helvetica,Arial,sans-serif;font-size:1.65rem}
 </style>
 </head>
 <body>
-
-<a class="clip" href="#inicio" title="Clip — voltar ao início"><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/logo/big-wm.svg" alt="Logo do Big WindowMaker"></a>
+<svg class="drawings" aria-hidden="true">
+  <symbol id="icon-disc" viewBox="0 0 64 64"><circle cx="29" cy="29" r="24" fill="#e4e7ee" stroke="#222" stroke-width="1.5"/><path d="M29 29L10 14A24 24 0 0 1 25 5.3zM29 29l19 15a24 24 0 0 1-15 8.7z" fill="#9fc3e0"/><circle cx="29" cy="29" r="8" fill="#b4b4b4" stroke="#222" stroke-width="1.5"/><circle cx="29" cy="29" r="3" fill="#333"/><path d="M40 32h10v13h9L45 60 31 45h9z" fill="#2d85c6" stroke="#0b2a42" stroke-width="1.5"/></symbol>
+  <symbol id="icon-display" viewBox="0 0 64 64"><path d="M25 44h14v8h8v4H17v-4h8z" fill="#8c8c8c" stroke="#222" stroke-width="1.5"/><path d="M5 8h54v37H5z" fill="#d8d8d8" stroke="#222" stroke-width="1.5"/><path d="M10 13h44v27H10z" fill="#2d85c6"/><path d="M10 13h44L10 34z" fill="#fff" opacity=".25"/></symbol>
+  <symbol id="icon-miniaturize" viewBox="0 0 12 12"><path d="M1.5 1.5h9v9h-9zM1.5 3.5h9"/></symbol>
+  <symbol id="icon-close" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></symbol>
+</svg>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <nav class="dock" aria-label="Dock">
-  <a class="dock-logo" href="#inicio" title="Início"><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/logo/big-wm.svg" alt="Big WindowMaker"></a>
-  <span class="clock" id="dock-clock" title="Relógio e Calendário">--:--<br>--/--</span>
-  <a href="#download" title="Baixar a RC 3">💾</a>
-  <a href="#exposicoes" title="Funcionalidades">🖼️</a>
-  <a href="#historia" title="História (#big-windowmaker)">💬</a>
-  <a href="#howto" title="How-to: baixar, gravar, instalar">📖</a>
-  <a href="#changelog" title="Changelog">📼</a>
-  <a href="#contato" title="Comunidade e contato">🌸</a>
-  <a href="en/" hreflang="en" title="English version">🇺🇸</a>
-  <button id="theme-btn" type="button" title="Tema claro / escuro" aria-label="Alternar tema claro e escuro">🌗</button>
+  <a href="#inicio" title="Início" aria-label="Início"><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/logo/big-wm.svg" alt=""></a>
+  <a href="#download" title="Download" aria-label="Download"><svg aria-hidden="true"><use href="#icon-disc"/></svg></a>
+  <a href="#funcionalidades" title="Funcionalidades" aria-label="Funcionalidades"><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/apps.svg" alt=""></a>
+  <a href="#capturas" title="Capturas de tela" aria-label="Capturas de tela"><svg aria-hidden="true"><use href="#icon-display"/></svg></a>
+  <a href="#changelog" title="Changelog" aria-label="Changelog"><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/timer.svg" alt=""></a>
+  <a href="#howto" title="How-to" aria-label="How-to"><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/write.svg" alt=""></a>
+  <a href="#comunidade" title="Comunidade e fórum" aria-label="Comunidade e fórum">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 10h34v24H26l-10 9v-9H8z" fill="#e9c94f" stroke="#222" stroke-width="1.5"/><path d="M24 24h34v24h-6v9l-10-9H24z" fill="#f6f6f6" stroke="#222" stroke-width="1.5"/><path d="M30 32h22M30 39h15" stroke="#444" stroke-width="2.5"/></svg>
+  </a>
+  <a href="#contato" title="Contato" aria-label="Contato">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 20h52v34H8z" opacity=".35"/><path d="M5 16h52v34H5z" fill="#f4efda" stroke="#222" stroke-width="1.5"/><path d="M5 50l20-18m32 18L37 32" stroke="#8d8769" stroke-width="1.5"/><path d="M5 16l26 21 26-21z" fill="#fffdf2" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/><circle cx="31" cy="35" r="5" fill="#a8242a" stroke="#4c0c10"/></svg>
+  </a>
+  <a href="en/" hreflang="en" title="English version" aria-label="English version" lang="en">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 6h48v32H8z" fill="#f6f6f6"/><path d="M8 8.3h48M8 17.4h48M8 26.6h48M8 35.7h48" stroke="#b22234" stroke-width="4.6"/><path d="M8 6h22v18H8z" fill="#3c3b6e"/><path d="M11 10h17M11 15h17M11 20h17" stroke="#fff" stroke-width="2" stroke-dasharray="2 3"/><path d="M8 6h48v32H8z" fill="none" stroke="#222" stroke-width="1.5"/><text x="32" y="59" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="bold" fill="currentColor">EN</text></svg>
+  </a>
 </nav>
 
+<div class="window" id="inicio">
+<div class="titlebar" aria-hidden="true"><span><svg><use href="#icon-miniaturize"/></svg></span><span class="name">Big WindowMaker: Início</span><span><svg><use href="#icon-close"/></svg></span></div>
 
-<main class="wrap" id="inicio">
-  <div class="wm-titlebar"><span class="wm-btn l">□</span>Big WindowMaker: Início<span class="wm-btn r">×</span></div>
+<header>
+  <h1><a href="./"><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/logo/big-wm.svg" width="62" height="62" alt=""><span><b>Big</b> WindowMaker</span></a></h1>
+</header>
 
-  <!-- ===== Museu ===== -->
-  <section class="museum" aria-label="Boas-vindas">
-    <div class="logo-blocks" aria-label="Big WindowMaker">
-      <span class="tag">&lt;LOGO&gt;</span><br>
-      <span>BIG</span><br><span>WINDOW</span><br><span>MAKER</span><br>
-      <span class="tag">&lt;/LOGO&gt;</span>
-      <img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/logo/big-wm.svg" alt="" width="74" height="74">
+<main id="conteudo">
+<div class="hero" id="hero">
+  <div class="stage" role="img" aria-label="Cena da área de trabalho do Big WindowMaker: a janela Big WindowMaker RC 3 com a tela de boas-vindas do sistema, o Dock à direita, o Clip no canto, o menu raiz aberto em Aparência e um terminal. RC 3, X11 e Wayland, cerca de 300 MiB.">
+    <div class="app">
+      <div class="titlebar"><span><svg><use href="#icon-miniaturize"/></svg></span><span class="name">Big WindowMaker RC 3</span><span><svg><use href="#icon-close"/></svg></span></div>
+      <div class="capture"><img src="https://raw.githubusercontent.com/big-windowmaker/.github/main/profile/images/iso-instalado-x11.png" width="1280" height="800" alt="" fetchpriority="high"></div>
     </div>
-
-    <div class="hero-anim" role="img" aria-label="Animação do desktop do Big WindowMaker: janela abrindo, Dock, Clip e menu raiz">
-      <div class="ha-clip">📌</div>
-      <div class="ha-window">
-        <div class="ha-title"><i class="l">□</i>Big WindowMaker RC 3<i class="r">×</i></div>
-        <img src="https://raw.githubusercontent.com/big-windowmaker/.github/main/profile/images/rc1-x11-menu.png" alt="">
-        <div class="ha-term">$ big-windowmaker --x11 --wayland <b>▌</b></div>
-      </div>
-      <div class="ha-menu"><b>Big WindowMaker</b><span class="">Programas ▸</span><span class="hl">Janelas ▸</span><span class="">Áreas de trabalho ▸</span><span class="">Temas ▸</span><span class="">Sair</span></div>
-      <div class="ha-dock">
-        <span><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/logo/big-wm.svg" alt=""></span><span>🕐</span><span>📁</span>
-        <span>🌐</span><span>🎵</span><span>⚙️</span>
-      </div>
-      <div class="ha-caption">RC 3 · X11 + Wayland · cerca de 300 MiB</div>
+    <img class="clip" src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/clip.svg" alt="">
+    <div class="dockapps"><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/logo/big-wm.svg" alt=""><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/timer.svg" alt=""><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/terminal.svg" alt=""><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/folder.svg" alt=""><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/mixer.svg" alt=""><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/notepad.svg" alt=""></div>
+    <div class="menu"><b>Big WindowMaker</b><span>Aplicativos <i>▸</i></span><span>Recentes <i>▸</i></span><span>Áreas de trabalho <i>▸</i></span><span class="picked">Aparência <i>▸</i></span><span>Configurações <i>▸</i></span><span>Sessão <i>▸</i></span></div>
+    <div class="terminal">
+      <div class="titlebar"><span><svg><use href="#icon-miniaturize"/></svg></span><span class="name">Terminal</span><span><svg><use href="#icon-close"/></svg></span></div>
+      <code>$ big-windowmaker --x11 --wayland <span class="cursor"></span></code>
     </div>
-
-    <div class="welcome">
-      <h1>Introdução</h1>
-      <p><strong>O passado encontra o futuro:</strong> o Window Maker como
-      desktop completo, no <strong>X11</strong> e no <strong>Wayland</strong>,
-      sobre o <strong>BigLinux</strong> — a elegância do NeXTSTEP com a
-      integração de um sistema atual, usando cerca de
-      <strong>300&nbsp;MiB de memória</strong>.</p>
-      <p>As características principais do Big WindowMaker são:</p>
-      <ul>
-        <li>Window Maker completo no X11 e wlmaker no Wayland, escolha no login</li>
-        <li>Leve e muito rápido: cerca de 300 MiB na sessão</li>
-        <li>Dock, Clip, menu raiz e dockapps, como em 1997</li>
-        <li>Programas atuais do BigLinux já integrados e configurados</li>
-        <li>Atualizações pelo repositório assinado [big-wm]</li>
-        <li>Livre e de código aberto, feito no Brasil</li>
-      </ul>
-            <div class="cta">
-        <a class="btn btn-big" href="#download">💾 BAIXAR A RC 3</a>
-        <a class="btn btn-black" href="#exposicoes">VISITAR A COLEÇÃO ▶</a>
-      </div>
-      <p class="counter">Você é o visitante nº
-        <span class="digits" id="counter" aria-label="contador de visitas local"></span>
-        · melhor visto em 1024×768 · <span class="blink">novo!</span></p>
-    </div>
-  </section>
-
-  <div class="marquee" aria-hidden="true"><div>
-    <b>+++ RC 3 DISPONÍVEL +++</b> <b>X11 + WAYLAND +++</b> <b>~300 MiB DE MEMÓRIA +++</b>
-    <b>DO BRASIL PARA O MUNDO +++</b> <b>HARDWARE DO PASSADO, TECNOLOGIAS DO PRESENTE +++</b>
-    <b>+++ RC 3 DISPONÍVEL +++</b> <b>X11 + WAYLAND +++</b> <b>~300 MiB DE MEMÓRIA +++</b>
-    <b>DO BRASIL PARA O MUNDO +++</b> <b>HARDWARE DO PASSADO, TECNOLOGIAS DO PRESENTE +++</b>
-  </div></div>
-
-  <!-- ===== Vitrine ===== -->
-  <section class="win" id="vitrine">
-    <div class="win-title"><span class="box"></span> A vitrine — peça nº 001 <small>X11 / Wayland</small></div>
-    <div class="win-body">
-      <div class="tabs" role="group" aria-label="Escolher captura de tela">
-        <button class="btn shot-btn" type="button" aria-pressed="true"
-          data-src="https://raw.githubusercontent.com/big-windowmaker/.github/main/profile/images/rc1-x11-menu.png"
-          data-cap="Sessão X11: menu raiz, Dock à direita com Relógio e Calendário, Clip à esquerda e Dock com Abas embaixo.">🖥️ Sessão X11</button>
-        <button class="btn shot-btn" type="button" aria-pressed="false"
-          data-src="https://raw.githubusercontent.com/big-windowmaker/.github/main/profile/images/iso-instalado-wayland.png"
-          data-cap="Primeiro login na sessão Wayland (wlmaker), com a janela de Boas-vindas — a mesma cara do X11.">🌊 Sessão Wayland</button>
-        <button class="btn shot-btn" type="button" aria-pressed="false"
-          data-src="https://raw.githubusercontent.com/big-windowmaker/.github/main/profile/images/iso-sessao-live.png"
-          data-cap="Sessão live da ISO: pronta para experimentar ou instalar, sem tocar no disco.">💿 Modo live</button>
-        <button class="btn shot-btn" type="button" aria-pressed="false"
-          data-src="https://raw.githubusercontent.com/big-windowmaker/.github/main/profile/images/recuperacao-do-sistema.png"
-          data-cap="Recuperação do sistema: disco, internet, atualização e placa de vídeo verificados, com o caminho do conserto.">🛠️ Recuperação</button>
-      </div>
-      <figure class="pedestal" style="margin:0">
-        <img id="shot" src="https://raw.githubusercontent.com/big-windowmaker/.github/main/profile/images/rc1-x11-menu.png"
-             alt="Captura de tela do Big WindowMaker" width="1280" height="800">
-        <figcaption id="shot-cap">Sessão X11: menu raiz, Dock à direita com Relógio e Calendário, Clip à esquerda e Dock com Abas embaixo.</figcaption>
-      </figure>
-      <p class="note">⚠️ A <strong>RC 3</strong> é a candidata à versão final: o X11 já serve para o
-      dia a dia e o Wayland é experimental. Instale num computador com <strong>backup</strong>
-      (ou experimente antes no modo live ou numa máquina virtual) e conte o que encontrou em
-      <em>Sessão &gt; Relatar problema</em>.</p>
-    </div>
-  </section>
-
-  <!-- ===== Exposições ===== -->
-  <section class="win" id="exposicoes">
-    <div class="win-title"><span class="box"></span> As exposições — funcionalidades <small>ala permanente</small></div>
-    <div class="win-body">
-      <h2>Tudo o que o Big WindowMaker oferece</h2>
-      <div class="grid">
-        <article class="card"><div class="tile">🖥️</div><h3>Duas sessões, a mesma cara</h3>
-          <p>Window Maker no <strong>X11</strong> (padrão, estável) e wlmaker no <strong>Wayland</strong>
-          (experimental): mesmo tema, menus, papel de parede e atalhos. Você escolhe na tela de
-          login com <kbd>F2</kbd> — e ainda há a sessão de Recuperação.</p></article>
-        <article class="card"><div class="tile">📌</div><h3>Dock, Clip e dockapps</h3>
-          <p>Dock com relógio, bandeja, volume, CPU, memória e rede; Clip com navegador e arquivos;
-          cerca de <strong>30 dockapps clássicos</strong> (wmcube, wmglobe, wmweather, wmmoonclock…)
-          em <em>Configurações &gt; Dockapps</em>.</p></article>
-        <article class="card"><div class="tile">🧩</div><h3>WMake Zones</h3>
-          <p>Zonas de encaixe ao arrastar (já ligadas), mosaico automático (<kbd>Super+Shift+Z</kbd>),
-          vários monitores e layouts seus. No Wayland, a <strong>Rolagem contínua</strong>
-          (<kbd>Super+Shift+R</kbd>): janelas em colunas numa faixa que rola.</p></article>
-        <article class="card"><div class="tile">🗂️</div><h3>Dock com Abas</h3>
-          <p>Prateleira horizontal com abas, inspirada no OPENSTEP 4.0 beta: lançadores, janelas
-          abertas, favoritos e Lixeira — sempre à mão, embaixo da tela.</p></article>
-        <article class="card"><div class="tile">🕰️</div><h3>Relógio e Calendário</h3>
-          <p>No Dock: hora, data e o próximo compromisso. Parar o ponteiro em cima abre a agenda;
-          o calendário junta calendários locais, ICS/WebCal e CalDAV.</p></article>
-        <article class="card"><div class="tile">🌗</div><h3>Claro ou escuro</h3>
-          <p><em>Aparência &gt; Tema claro/escuro</em> muda janelas, menus, Dock, GTK 2/3/4,
-          libadwaita e Qt de uma vez. Experimente no botão 🌗 do Dock desta página.</p></article>
-        <article class="card"><div class="tile">🎨</div><h3>Tudo no estilo NeXTSTEP</h3>
-          <p>Barras de título do Window Maker em GTK, Qt, Firefox e VSCodium; ícones redesenhados;
-          GRUB, Plymouth, tela de login e de bloqueio no mesmo estilo.</p></article>
-        <article class="card"><div class="tile">📋</div><h3>Área de transferência</h3>
-          <p><kbd>Super+V</kbd> abre o histórico de textos, imagens, arquivos, links e HTML, com
-          busca, favoritos, edição e <strong>modo privado</strong> — nas duas sessões. O menu
-          <em>Recentes</em> traz apps, arquivos e pastas recentes.</p></article>
-        <article class="card"><div class="tile">♿</div><h3>Acessibilidade</h3>
-          <p>Leitor de tela <strong>Orca</strong> (<kbd>Super+Alt+S</kbd>), <strong>Narrador</strong>
-          (<kbd>Alt+V</kbd> lê o texto selecionado em voz alta), lupa com <kbd>Ctrl+Alt+roda</kbd>
-          e teclado na tela.</p></article>
-        <article class="card"><div class="tile">🎮</div><h3>Big Keyboard</h3>
-          <p>Teclado na tela ABNT2/US com emojis, sem roubar o foco; digitação pelo controle
-          (Xbox, DualSense, Steam Deck); <strong>controle na tela</strong> multitoque sobre jogos,
-          com editor visual; e o celular como controle remoto.</p></article>
-        <article class="card"><div class="tile">🖵</div><h3>Monitores</h3>
-          <p>Resolução, disposição e perfis, com <strong>volta automática em 15 s</strong> se algo
-          der errado. Na aba <em>Inatividade</em>: quando desligar o monitor, bloquear e suspender.</p></article>
-        <article class="card"><div class="tile">🛠️</div><h3>Recuperação do sistema</h3>
-          <p>Quando a área de trabalho não abre, a tela de login oferece uma sessão que procura o
-          defeito — disco cheio, sem internet, atualização interrompida, placa de vídeo — e leva
-          ao conserto, com pontos de restauração.</p></article>
-        <article class="card"><div class="tile">🐞</div><h3>Relatar problema</h3>
-          <p><em>Sessão &gt; Relatar problema</em> monta o relatório com versões, GPU e erros
-          recentes, <strong>sem</strong> nome de usuário, hostname, pastas, IPs ou e-mails.
-          Você confere o texto inteiro; nada é enviado sem você.</p></article>
-        <article class="card"><div class="tile">🔒</div><h3>Seguro e atualizado</h3>
-          <p>Pacotes do repositório assinado <code>[big-wm]</code>, conferidos pelo pacman;
-          firewall ligado; espelhos só HTTPS; Btrfs com pontos de restauração; drivers
-          (NVIDIA, Broadcom, VM) já na instalação — que funciona <strong>sem internet</strong>.</p></article>
-        <article class="card"><div class="tile">☀️</div><h3>Teclado Sun Type 6</h3>
-          <p>Copy, Paste, Undo, Front e as outras teclas especiais agem no aplicativo em foco —
-          e a <strong>lua bloqueia a tela</strong> em vez de desligar o computador. 🌙</p></article>
-        <article class="card"><div class="tile">⚡</div><h3>Leve de verdade</h3>
-          <p>Sessão X11 com cerca de <strong>300 MiB</strong> (PSS) e o sistema todo com cerca de
-          <strong>950 MiB</strong>, cinco minutos após o login numa máquina de 4 GiB. Roda num
-          Celeron de 2011 — hardware do passado, tecnologias do presente.</p></article>
-      </div>
-      <div class="timeline" aria-hidden="true">
-        <span>1988<br>NeXTSTEP</span><span>1997<br>Window Maker</span>
-        <span>2004<br>BigLinux</span><span><b>2026<br>Big WindowMaker</b></span>
-        <span class="cursor">▲</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== mIRC / história ===== -->
-  <section class="win mirc" id="historia">
-    <div class="win-title"><span class="box"></span> mIRC — #big-windowmaker <small>história do projeto</small></div>
-    <div class="mirc-main">
-      <div class="mirc-log" id="mirc-log" aria-live="polite">
-        <p class="sys">*** Tópico: 'O passado encontra o futuro — RC 3 no ar! 🐧🇧🇷'</p>
-        <p><span class="ts">[1997]</span> <span class="nick-d">&lt;AlfredoKojima&gt;</span> criei o Window Maker aqui no Brasil, inspirado no NeXTSTEP. quem diria…</p>
-        <p><span class="ts">[2004]</span> <span class="nick-c">&lt;BigBruno&gt;</span> nasceu o BigLinux. um dia a gente junta essas duas histórias 😄</p>
-        <p><span class="ts">[2026]</span> <span class="nick-a">&lt;RafaelRuscher&gt;</span> juntamos! eu e o Barnabé trouxemos o Window Maker de volta como desktop completo, sobre o BigLinux</p>
-        <p><span class="ts">[2026]</span> <span class="nick-b">&lt;BarnabeDiKartola&gt;</span> X11 estável pro dia a dia e Wayland experimental, com a mesma cara nas duas sessões</p>
-        <p><span class="ts">[2026]</span> <span class="nick-c">&lt;PhilippKaeser&gt;</span> o wlmaker leva essa filosofia pro Wayland. bem-vindos!</p>
-        <p><span class="ts">[hoje]</span> <span class="nick-a">&lt;RafaelRuscher&gt;</span> RC 3 publicada! testem em hardware real e contem pra gente — é a ajuda nº 1</p>
-        <p class="sys">*** Algumas tecnologias envelhecem. Outras se tornam clássicos!</p>
-      </div>
-      <aside class="mirc-users" aria-label="Usuários no canal">
-        <ul>
-          <li>@RafaelRuscher</li><li>@BarnabeDiKartola</li><li>+BigBruno</li>
-          <li>+TalesMendonca</li><li>AlfredoKojima</li><li>PhilippKaeser</li>
-          <li><strong>voce</strong> 👋</li>
-        </ul>
-      </aside>
-    </div>
-    <form class="mirc-form" id="mirc-form">
-      <label class="note" for="mirc-input" style="align-self:center">#big-windowmaker</label>
-      <input id="mirc-input" maxlength="180" placeholder="digite e aperte Enter… (fica só nesta página)" autocomplete="off">
-      <button class="btn" type="submit">Enviar</button>
-    </form>
-  </section>
-
-  <!-- ===== Download ===== -->
-  <section class="win os2" id="download">
-    <div class="win-title"><span class="box"></span> Download — Big WindowMaker RC 3 <small>25/12/2026 · kernel 6.18</small></div>
-    <div class="win-body">
-      <h2>💾 Baixar a ISO</h2>
-      <p>A ISO tem <strong>5,0 GiB</strong> e o GitHub limita cada arquivo a 2 GiB, por isso ela vem em
-      <strong>três partes <code>.7z</code></strong>. Baixe as três para a mesma pasta, junto com o
-      <code>SHA256SUMS</code>:</p>
-      <table class="retro">
-        <tr><th>Arquivo</th><th>Tamanho</th></tr>
-        <tr><td><code>big-windowmaker_RC3_2026-12-25_k618-r114.iso.7z.001</code></td><td>2,10 GB</td></tr>
-        <tr><td><code>big-windowmaker_RC3_2026-12-25_k618-r114.iso.7z.002</code></td><td>2,10 GB</td></tr>
-        <tr><td><code>big-windowmaker_RC3_2026-12-25_k618-r114.iso.7z.003</code></td><td>1,17 GB</td></tr>
-        <tr><td><code>SHA256SUMS</code></td><td>somas de verificação</td></tr>
-      </table>
-      <p>SHA-256 da ISO:<br>
-        <span class="sha" id="sha">81b07a8d601202f0921d7710efd6f75b602bdffb065ad21fb041da3f0b7caa46</span>
-        <button class="btn" type="button" data-copy="sha">📋 copiar</button></p>
-      <p class="warn">💡 As ISOs saem como <em>pre-release</em>, e o atalho “latest” do GitHub ignora
-      pre-releases. Para ver se há versão mais nova, abra a lista de releases. E
-      <strong>desligue o Secure Boot</strong>: a ISO traz o GRUB sem o shim assinado.</p>
-      <p><a class="btn btn-big" href="https://github.com/big-windowmaker/build-iso/releases">⬇️ Releases no GitHub</a>
-         <a class="btn" href="https://github.com/big-windowmaker">🐙 Organização big-windowmaker</a></p>
-      <h3>Requisitos</h3>
-      <table class="retro">
-        <tr><th></th><th>Mínimo</th><th>Recomendado</th></tr>
-        <tr><td>Processador</td><td>x86_64 (64 bits)</td><td>2 núcleos ou mais</td></tr>
-        <tr><td>Memória</td><td>2 GiB</td><td>4 GiB ou mais</td></tr>
-        <tr><td>Disco</td><td>20 GB (instalado ≈ 5 GiB)</td><td>40 GB ou mais</td></tr>
-        <tr><td>Firmware</td><td>UEFI ou BIOS (Legacy)</td><td>UEFI</td></tr>
-        <tr><td>Pendrive</td><td>8 GB</td><td>8 GB ou mais, USB 3</td></tr>
-        <tr><td>Vídeo</td><td>qualquer placa com driver no Linux</td><td>Intel, AMD ou NVIDIA com 3D (Wayland)</td></tr>
-      </table>
-    </div>
-  </section>
-
-  <!-- ===== How-to ===== -->
-  <section class="win os2" id="howto">
-    <div class="win-title"><span class="box"></span> How-to — como visitar o museu <small>manual do visitante</small></div>
-    <div class="win-body">
-      <h2>📖 Do download ao primeiro login</h2>
-      <ol class="steps">
-        <li><strong>Baixe</strong> as três partes <code>.7z</code> e o <code>SHA256SUMS</code> (acima).</li>
-        <li><strong>Confira e junte as partes.</strong> Não pule a conferência: arquivo corrompido é a
-          causa mais comum de “o pendrive não dá boot”.
-          <pre class="term"><code># Linux (Arch/Manjaro/BigLinux: sudo pacman -S 7zip · Debian/Ubuntu: sudo apt install 7zip)
-grep '\.7z\.' SHA256SUMS | sha256sum -c
-7z x big-windowmaker_RC3_2026-12-25_k618-r114.iso.7z.001
-grep '\.iso$' SHA256SUMS | sha256sum -c</code></pre>
-          No Windows, clique com o botão direito na parte <code>.001</code> &gt; <em>7-Zip &gt; Extrair
-          aqui</em> e confira com <code>Get-FileHash</code> no PowerShell. No macOS:
-          <code>brew install sevenzip</code> e os mesmos comandos com <code>shasum -a 256</code>.</li>
-        <li><strong>Grave no pendrive</strong> (apaga tudo que estiver nele!): balenaEtcher
-          (<em>Flash from file</em>), Rufus em <strong>modo Imagem DD</strong>, Ventoy (copie a ISO)
-          ou <code>dd</code> no Linux — conferindo o dispositivo com <code>lsblk</code> antes.</li>
-        <li><strong>Inicie pelo pendrive:</strong> menu de boot (F12, F11, F10, F8 ou Esc), prefira a
-          entrada <strong>UEFI</strong> e deixe <em>1 - Start Big WindowMaker (recommended)</em>.
-          Tela preta com NVIDIA? Tente a opção 2, sem drivers proprietários.</li>
-        <li><strong>Modo live</strong> entra direto, sem login: um assistente pergunta idioma, teclado
-          e tema. Usuário <code>bigwindowmaker</code>, senha <code>big</code> (para o sudo).
-          Nada é gravado no disco até você instalar.</li>
-        <li><strong>Instale</strong> pelo ícone <em>Instalar o sistema</em> no Dock com Abas.
-          <strong>Faça backup antes!</strong> Leva de 5 a 15 minutos, não precisa de internet,
-          usa Btrfs — e enquanto instala dá para jogar o arcade retrô <strong>NeuroDefender</strong>. 🕹️</li>
-        <li><strong>Primeiro login:</strong> a tela de login (wdm) mostra seu usuário; <kbd>Enter</kbd>,
-          senha, <kbd>Enter</kbd>. A sessão padrão é a <strong>X11</strong>; <kbd>F2</kbd> alterna
-          entre X11, Wayland e Recuperação. Abre a janela de <strong>Boas-vindas</strong> com o tour.</li>
-      </ol>
-      <h3>⌨️ Atalhos principais</h3>
-      <table class="retro">
-        <tr><th>Ação</th><th>Atalho</th><th>Ação</th><th>Atalho</th></tr>
-        <tr><td>Menu principal</td><td>clique direito / <kbd>F12</kbd></td><td>Buscar aplicativos</td><td><kbd>Alt+Espaço</kbd></td></tr>
-        <tr><td>Terminal</td><td><kbd>Ctrl+Alt+T</kbd></td><td>Arquivos</td><td><kbd>Super+E</kbd></td></tr>
-        <tr><td>Histórico da área de transferência</td><td><kbd>Super+V</kbd></td><td>Narrador (lê a seleção)</td><td><kbd>Alt+V</kbd></td></tr>
-        <tr><td>Bloquear a tela</td><td><kbd>Super+L</kbd></td><td>Captura tela/janela/área</td><td><kbd>Print</kbd> / <kbd>Alt+Print</kbd> / <kbd>Shift+Print</kbd></td></tr>
-        <tr><td>Leitor de tela Orca</td><td><kbd>Super+Alt+S</kbd></td><td>Ampliar a tela</td><td><kbd>Ctrl+Alt+roda</kbd></td></tr>
-        <tr><td>Escolher a zona</td><td><kbd>Super+Z</kbd></td><td>Mosaico automático</td><td><kbd>Super+Shift+Z</kbd></td></tr>
-        <tr><td>Rolagem de janelas</td><td><kbd>Super+Shift+R</kbd></td><td>Mover p/ zona ao lado</td><td><kbd>Super+Ctrl+setas</kbd></td></tr>
-      </table>
-      <p>Atualizar depois de instalado é um comando só — base BigLinux e pacotes
-      <code>[big-wm]</code> assinados, tudo junto:</p>
-      <pre class="term"><code>sudo pacman -Syu</code></pre>
-    </div>
-  </section>
-
-  <!-- ===== Changelog ===== -->
-  <section class="win" id="changelog">
-    <div class="win-title"><span class="box"></span> Arquivo do museu — changelog <small>2026</small></div>
-    <div class="win-body">
-      <h2>📼 Da Alpha à RC 3</h2>
-      <div class="era"><div class="plate">Alphas<small>06–26/11</small></div><div>
-        <h3>As primeiras ISOs</h3>
-        <p>Login wdm, NeuroDefender no instalador, teclado virtual com controle na tela, histórico
-        <kbd>Super+V</kbd>, central de notificações, repositório assinado <code>[big-wm]</code>,
-        <em>Relatar problema</em> e firewall ligado.</p></div></div>
-      <div class="era"><div class="plate">Beta 1<small>27/11</small></div><div>
-        <h3>Drivers e testes de verdade</h3>
-        <p>Drivers proprietários (NVIDIA, Broadcom, VM) instalados do repositório offline da ISO;
-        espelhos só HTTPS; Orca com <kbd>Super+Alt+S</kbd>; teclado na tela em português e inglês;
-        cada ISO testada em QEMU BIOS/UEFI e instalada pelo Calamares.</p></div></div>
-      <div class="era"><div class="plate">Beta 2<small>02/12</small></div><div>
-        <h3>Inatividade e estabilidade</h3>
-        <p>Quando desligar o monitor, bloquear e suspender — cada um com seu tempo; sessão Wayland
-        mais estável; log da sessão que caiu guardado para o relato; Filelight e miniaturas novas.</p></div></div>
-      <div class="era"><div class="plate">Beta 3<small>07/12 · big-wm 1.2.0</small></div><div>
-        <h3>Revisão completa da sessão</h3>
-        <p>Bloqueio de tela robusto, notificações e <kbd>Super+V</kbd> resilientes, AirPlay só na
-        rede local, <em>Relatar problema</em> sem IPs nem seriais, menus e Dock mais espertos.</p></div></div>
-      <div class="era"><div class="plate">RC 1<small>13/12 · big-wm 1.3.1</small></div><div>
-        <h3>Relógio, Rolagem e Recentes</h3>
-        <p>Relógio e Calendário no Dock (locais, ICS e CalDAV); Rolagem contínua no Wayland;
-        menu Recentes; área de transferência com imagens, arquivos, HTML e modo privado.</p></div></div>
-      <div class="era"><div class="plate">RC 2<small>20/12 · big-wm 1.4.0</small></div><div>
-        <h3>Narrador e Dock arrastável</h3>
-        <p>Narrador <kbd>Alt+V</kbd> nas duas sessões; Dock e Clip arrastáveis no Wayland, para
-        qualquer monitor; teclado Sun Type 6 USB; sessão de testes protegida.</p></div></div>
-      <div class="era"><div class="plate">RC 3<small>25/12 · big-wm 1.4.2</small><span class="here">VOCÊ ESTÁ AQUI</span></div><div>
-        <h3>Recuperação refeita 🎄</h3>
-        <p>Recuperação do sistema refeita para o Big WindowMaker, com instalação assistida do que
-        faltar; pontos de restauração e <em>Liberar espaço</em>; login que lembra sua sessão depois
-        da recuperação; Thunar arrastando para Flatpaks; notificações, bloqueio X11 e sessão
-        Wayland (wlmaker -30) corrigidos. Quem já instalou recebe tudo pelo
-        <code>sudo pacman -Syu</code>.</p></div></div>
-      <p class="note">🚧 <strong>Em breve:</strong> a versão final — ajude testando a RC 3 em hardware
-      real! Notas completas de cada versão no
-      <a href="https://github.com/big-windowmaker">perfil da organização no GitHub</a>.</p>
-
-      <h3>📦 Os programas do museu (repositórios)</h3>
-      <table class="retro">
-        <tr><th>Repositório</th><th>O que é</th></tr>
-        <tr><td><a href="https://github.com/big-windowmaker/big-wm">big-wm</a></td><td>Sessões, configuração, temas e integração do desktop</td></tr>
-        <tr><td><a href="https://github.com/big-windowmaker/wmake-zones">wmake-zones</a></td><td>Zonas de encaixe, mosaico e Rolagem (X11 e Wayland)</td></tr>
-        <tr><td><a href="https://github.com/big-windowmaker/tabbed-dock">tabbed-dock</a></td><td>Dock horizontal com abas (X11 e Wayland)</td></tr>
-        <tr><td><a href="https://github.com/big-windowmaker/big-wm-clock-calendar">big-wm-clock-calendar</a></td><td>Relógio e Calendário do Dock + agenda ICS/CalDAV</td></tr>
-        <tr><td><a href="https://github.com/big-windowmaker/big-keyboard">big-keyboard</a></td><td>Teclado virtual, digitação pelo controle, controle na tela</td></tr>
-        <tr><td><a href="https://github.com/big-windowmaker/big-wm-display-resolution">big-wm-display-resolution</a></td><td>Monitores, perfis, reversão segura, inatividade</td></tr>
-        <tr><td><a href="https://github.com/big-windowmaker/big-recovery">big-recovery</a></td><td>Recuperação do sistema, restauração, liberar espaço</td></tr>
-        <tr><td><a href="https://github.com/big-windowmaker/big-trust-alt">big-trust-alt</a></td><td>Programas do Windows com segurança e alternativas Linux</td></tr>
-        <tr><td><a href="https://github.com/big-windowmaker/packages">packages</a></td><td>PKGBUILDs: Window Maker, wlmaker, wmake-zones, dockapps</td></tr>
-        <tr><td><a href="https://github.com/big-windowmaker/build-iso">build-iso</a></td><td>Geração da ISO e testes (QEMU BIOS/UEFI, Calamares)</td></tr>
-      </table>
-    </div>
-  </section>
-
-  <!-- ===== FAQ ===== -->
-  <section class="win" id="faq">
-    <div class="win-title"><span class="box"></span> Problemas comuns <small>balcão de informações</small></div>
-    <div class="win-body">
-      <h2>🩺 Perguntas frequentes</h2>
-      <details class="faq"><summary>O computador não inicia pelo pendrive</summary><div class="a">
-        Desligue o <strong>Secure Boot</strong> no firmware, confira o menu de boot (entrada UEFI,
-        se houver), grave de novo em <strong>modo Imagem DD</strong> se usou o Rufus e confira o
-        SHA-256 da ISO — download corrompido dá exatamente esse sintoma.</div></details>
-      <details class="faq"><summary>Tela preta depois do menu de boot</summary><div class="a">
-        Tente <em>2 - Start without proprietary drivers</em> ou as opções de
-        <em>3 - More boot options and hardware fixes</em>. Com placas NVIDIA, prefira a sessão X11.</div></details>
-      <details class="faq"><summary>A área de trabalho não abre depois do login</summary><div class="a">
-        Na tela de login, aperte <kbd>F2</kbd> até aparecer <strong>Recuperação do sistema</strong>
-        e entre com sua senha: ela mostra o que está errado, na ordem de consertar, e abre a página
-        de cada conserto.</div></details>
-      <details class="faq"><summary>O 7-Zip diz que o arquivo está incompleto</summary><div class="a">
-        Faltou uma das três partes, ou uma veio com tamanho errado. As três precisam estar na mesma
-        pasta, com os nomes originais. Rode a verificação do <code>SHA256SUMS</code> e baixe de novo
-        a que falhar.</div></details>
-      <details class="faq"><summary>A sessão Wayland não abre ou fica lenta</summary><div class="a">
-        O Wayland ainda é experimental na RC 3. Volte para <strong>Big WindowMaker (X11)</strong> na
-        lista <em>Sessão (F2)</em> do login. Em máquina virtual, ligue a aceleração 3D ou use o X11.</div></details>
-      <details class="faq"><summary>Qual é a senha do modo live?</summary><div class="a">
-        Usuário <code>bigwindowmaker</code>, senha <code>big</code>. O live entra sem pedir; a senha
-        serve para o <code>sudo</code> e para entrar de novo se você encerrar a sessão.</div></details>
-      <details class="faq"><summary>Posso instalar ao lado do Windows?</summary><div class="a">
-        Pode: faça backup, reduza a partição do Windows pelo próprio Windows e, no instalador,
-        escolha <em>Particionamento manual</em> — raiz Btrfs no espaço livre e a partição EFI
-        existente em <code>/boot/efi</code>, <strong>sem formatar</strong>. Não misture UEFI com
-        BIOS/Legacy: os dois sistemas precisam usar o mesmo modo.</div></details>
-      <details class="faq"><summary>Quero testar numa máquina virtual</summary><div class="a">
-        virt-manager/GNOME Boxes (QEMU/KVM): 4 GiB de RAM, 2 CPUs, disco de 40 GB, vídeo Virtio,
-        UEFI ou BIOS — é assim que cada ISO é testada. VirtualBox: Linux/Arch 64-bit, 4 GiB,
-        2 CPUs, vídeo VMSVGA com 128 MB. Secure Boot desligado também na VM.</div></details>
-    </div>
-  </section>
-
-  <!-- ===== Comunidade / contato ===== -->
-  <section class="win orkut" id="contato">
-    <div class="win-title"><span class="box"></span> Comunidade Big WindowMaker <small>scraps &amp; recados</small></div>
-    <div class="win-body">
-      <h2>💌 Fale com a gente</h2>
-      <div class="scrap"><b>🏛️ Fórum do BigLinux</b> <span class="badge">principal</span><br>
-        Experiências, capturas de tela, dúvidas e sugestões no tópico do projeto:
-        <a href="https://forum.biglinux.com.br/t/big-windowmaker">forum.biglinux.com.br/t/big-windowmaker</a></div>
-      <div class="scrap"><b>🐙 GitHub</b> <span class="badge blue">código e bugs</span><br>
-        <a href="https://github.com/big-windowmaker">github.com/big-windowmaker</a> — abra a issue no
-        repositório da parte afetada (na dúvida, no <code>big-wm</code>), ou use
-        <em>Sessão &gt; Relatar problema</em> no próprio sistema. Segurança: relato privado pelo
-        GitHub, nunca issue pública.</div>
-      <div class="scrap"><b>👽 Reddit</b> <span class="badge blue">r/windowmaker</span><br>
-        A apresentação da RC 3 na comunidade do Window Maker:
-        <a href="https://www.reddit.com/r/windowmaker/comments/1ytelha/david_maciejak_suggested_i_share_this_here_big/">post no r/windowmaker</a>
-        (obrigado pela sugestão, David Maciejak!)</div>
-      <div class="icq-card">
-        <div class="flower" aria-hidden="true">🌸</div>
-        <div>
-          <strong>Mantenedores</strong> <span class="badge green">online</span><br>
-          Rafael Ruscher — <a href="mailto:rruscher@gmail.com">rruscher@gmail.com</a><br>
-          Barnabé Di Kartola — <a href="mailto:barnabedikartola@gmail.com">barnabedikartola@gmail.com</a><br>
-          <span class="note">uh-oh! 🌸 Testar a RC 3 em hardware real é a contribuição que mais ajuda agora —
-          bugs, sugestões, traduções, código e divulgação também são muito bem-vindos.</span>
-        </div>
-      </div>
-
-      <h3 style="margin-top:26px">📖 Livro de visitas <span class="spin" aria-hidden="true">⭐</span></h3>
-      <form class="guestbook" id="guestbook-form">
-        <label>Seu nome <input id="gb-name" maxlength="40" required placeholder="ex.: visitante_do_museu"></label>
-        <label>Seu recado <textarea id="gb-msg" maxlength="240" rows="3" required
-          placeholder="adorei o museu! voltei em 1997 por cinco minutos…"></textarea></label>
-        <button class="btn" type="submit">✍️ Assinar o livro</button>
-        <span class="note">Fica guardado só no seu navegador — como nos bons tempos, sem rastreadores.</span>
-      </form>
-      <div id="guestbook-list" style="margin-top:14px"></div>
-    </div>
-  </section>
-
-  <footer>
-    <p><strong>Créditos:</strong> Alfredo Kojima (Window Maker original) · Philipp Kaeser (wlmaker) ·
-    Bruno Gonçalves (BigLinux) · Tales A. Mendonça (BigCommunity) · Rafael Ruscher e
-    Barnabé Di Kartola (Big WindowMaker) · comunidades BigLinux, BigCommunity, Window Maker e GNUstep.</p>
-    <p>Software livre: GPL-2.0-or-later na maioria dos repositórios (GPL-3.0 no build-iso/livecd,
-    0BSD nos PKGBUILDs). Cada repositório traz a sua licença.</p>
-    <div class="seals" aria-hidden="true">
-      <span class="seal">HTML PURO</span><span class="seal">SEM RASTREADORES</span>
-      <span class="seal">800×600 FRIENDLY</span><span class="seal">🌸 UH-OH!</span>
-      <span class="seal">FEITO NO BRASIL 🇧🇷</span>
-    </div>
-    <p>🐧 Viva o Linux! 💚 Viva o BigLinux! 🚀 Viva o Big WindowMaker!<br>
-    <em>Não estamos apenas revivendo o passado. Estamos construindo o futuro sem esquecer nossas raízes.</em></p>
-  </footer>
-</main>
-
+    <div class="caption">RC 3 · X11 + Wayland · ≈ 300 MiB</div>
+  </div>
+  <button type="button" data-play="Rever a animação" data-stop="Parar a animação" hidden>
+    <svg class="stop" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2h10v10H2z"/></svg>
+    <svg class="play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg>
+  </button>
+</div>
 <script>
-(function(){
-  "use strict";
-  /* Tema claro/escuro (guardado no navegador) */
-  var root=document.documentElement, saved=null;
-  try{saved=localStorage.getItem("bwm-theme");}catch(e){}
-  if(saved){root.dataset.theme=saved;}
-  else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){root.dataset.theme="dark";}
-  document.getElementById("theme-btn").addEventListener("click",function(){
-    root.dataset.theme=(root.dataset.theme==="dark")?"light":"dark";
-    try{localStorage.setItem("bwm-theme",root.dataset.theme);}catch(e){}
-  });
+(() => {
+  const hero = document.getElementById("hero");
+  const button = hero.querySelector("button");
+  const capture = hero.querySelector(".capture img");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  // Each scene and the pause before it, in ms.
+  const scenes = [["show-window", 900], ["show-dock", 1600], ["show-menu", 2200], ["show-pick", 1400], ["show-terminal", 1800], ["show-caption", 2200]];
+  let next = 0;
+  let timer = 0;
+  let visible = true;
 
-  /* Relógio do Dock */
-  var clock=document.getElementById("dock-clock");
-  function tick(){
-    var d=new Date(),p=function(n){return (n<10?"0":"")+n;};
-    clock.innerHTML=p(d.getHours())+":"+p(d.getMinutes())+"<br>"+p(d.getDate())+"/"+p(d.getMonth()+1);
-  }
-  tick(); setInterval(tick,20000);
+  const setPlaying = (playing) => {
+    hero.classList.toggle("playing", playing);
+    button.title = playing ? button.dataset.stop : button.dataset.play;
+    button.setAttribute("aria-label", button.title);
+  };
+  const schedule = () => {
+    clearTimeout(timer);
+    if (visible && !document.hidden && hero.classList.contains("playing")) timer = setTimeout(advance, scenes[next][1]);
+  };
+  const advance = () => {
+    hero.classList.add(scenes[next][0]);
+    next += 1;
+    if (next === scenes.length) setPlaying(false);
+    schedule();
+  };
+  const play = () => {
+    for (const [name] of scenes) hero.classList.remove(name);
+    hero.classList.add("anim");
+    next = 0;
+    setPlaying(true);
+    schedule();
+  };
+  const stop = () => {
+    hero.classList.remove("anim");
+    for (const animation of hero.getAnimations({ subtree: true })) animation.finish();
+    setPlaying(false);
+    schedule();
+  };
+  const start = () => {
+    button.hidden = reducedMotion.matches;
+    if (reducedMotion.matches) stop();
+    else play();
+  };
 
-  /* Contador de visitas (local, odômetro retrô) */
-  var n=1997;
-  try{n=(parseInt(localStorage.getItem("bwm-visits")||"1996",10)||1996)+1;
-      localStorage.setItem("bwm-visits",String(n));}catch(e){}
-  document.getElementById("counter").innerHTML=
-    String(n).padStart(6,"0").split("").map(function(c){return "<i>"+c+"</i>";}).join("");
-
-  /* Vitrine: troca de screenshot */
-  var shot=document.getElementById("shot"), cap=document.getElementById("shot-cap");
-  document.querySelectorAll(".shot-btn").forEach(function(btn){
-    btn.addEventListener("click",function(){
-      document.querySelectorAll(".shot-btn").forEach(function(b){b.setAttribute("aria-pressed","false");});
-      btn.setAttribute("aria-pressed","true");
-      shot.src=btn.dataset.src; cap.textContent=btn.dataset.cap;
-    });
-  });
-
-  /* Botões de copiar */
-  document.querySelectorAll("[data-copy]").forEach(function(btn){
-    btn.addEventListener("click",function(){
-      var el=document.getElementById(btn.dataset.copy), txt=el?el.textContent.trim():"";
-      function done(){var old=btn.textContent;btn.textContent="✅ copiado!";
-        setTimeout(function(){btn.textContent=old;},1600);}
-      if(navigator.clipboard&&navigator.clipboard.writeText){
-        navigator.clipboard.writeText(txt).then(done,function(){});
-      }
-    });
-  });
-
-  /* mIRC: mensagem do visitante (só nesta página) */
-  var log=document.getElementById("mirc-log");
-  document.getElementById("mirc-form").addEventListener("submit",function(ev){
-    ev.preventDefault();
-    var input=document.getElementById("mirc-input"), msg=input.value.trim();
-    if(!msg)return;
-    var p=document.createElement("p");
-    p.innerHTML='<span class="ts">[agora]</span> <span class="nick-b">&lt;voce&gt;</span> ';
-    p.appendChild(document.createTextNode(msg));
-    log.appendChild(p); input.value="";
-    var reply=document.createElement("p");
-    reply.innerHTML='<span class="ts">[agora]</span> <span class="nick-a">&lt;RafaelRuscher&gt;</span> ';
-    reply.appendChild(document.createTextNode(
-      "valeu pela visita! 😄 pra conversar de verdade, passa no fórum: forum.biglinux.com.br/t/big-windowmaker"));
-    log.appendChild(reply); log.scrollTop=log.scrollHeight;
-  });
-
-  /* Livro de visitas (localStorage) */
-  var list=document.getElementById("guestbook-list"), entries=[];
-  try{entries=JSON.parse(localStorage.getItem("bwm-guestbook")||"[]");}catch(e){entries=[];}
-  function render(){
-    list.innerHTML="";
-    entries.slice(-6).reverse().forEach(function(en){
-      var div=document.createElement("div"); div.className="scrap";
-      var b=document.createElement("b"); b.textContent="✍️ "+en.name;
-      div.appendChild(b); div.appendChild(document.createElement("br"));
-      div.appendChild(document.createTextNode(en.msg));
-      list.appendChild(div);
-    });
-  }
-  render();
-  document.getElementById("guestbook-form").addEventListener("submit",function(ev){
-    ev.preventDefault();
-    var name=document.getElementById("gb-name").value.trim(),
-        msg=document.getElementById("gb-msg").value.trim();
-    if(!name||!msg)return;
-    entries.push({name:name,msg:msg});
-    try{localStorage.setItem("bwm-guestbook",JSON.stringify(entries.slice(-30)));}catch(e){}
-    ev.target.reset(); render();
-  });
+  button.addEventListener("click", () => (hero.classList.contains("playing") ? stop() : play()));
+  document.addEventListener("visibilitychange", schedule);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe(hero);
+  capture.decode().then(() => {
+    reducedMotion.addEventListener("change", start);
+    start();
+  }, () => console.warn("Hero capture not loaded; showing the still scene."));
 })();
 </script>
+
+<section aria-labelledby="introducao">
+  <h2 id="introducao">Introdução</h2>
+  <p>O <strong>Big WindowMaker</strong> é o <a href="https://www.windowmaker.org/">Window Maker</a> como desktop completo, sobre o <a href="https://www.biglinux.com.br/">BigLinux</a> e a <a href="https://communitybig.org/">BigCommunity</a>: a elegância do <a href="https://pt.wikipedia.org/wiki/NeXTSTEP">NeXTSTEP</a> com a integração de um sistema atual.</p>
+  <div class="actions">
+    <a class="button" href="#download"><svg aria-hidden="true"><use href="#icon-disc"/></svg> Baixar a ISO</a>
+    <a class="button" href="#funcionalidades">Ver funcionalidades</a>
+  </div>
+  <p>As características principais do Big WindowMaker são:</p>
+  <ul>
+    <li>Duas sessões com a mesma cara: X11 (estável) e Wayland (experimental)</li>
+    <li>Leve: cerca de 300 MiB de memória na sessão X11</li>
+    <li>Dock, Clip, menu raiz e cerca de 30 dockapps clássicos</li>
+    <li>Zonas de encaixe e mosaico automático de janelas</li>
+    <li>Tema claro ou escuro em todos os programas</li>
+    <li>Instalação sem internet e atualizações assinadas</li>
+    <li>Livre, de código aberto e feito no Brasil</li>
+  </ul>
+</section>
+
+<section aria-labelledby="download">
+  <h2 id="download">Download</h2>
+  <p>A versão atual é a <strong>RC 3</strong>, de 25 de dezembro de 2026, com kernel 6.18: a candidata à versão final. A ISO tem 5,0 GiB (5,4 GB) e, pelo limite de tamanho do GitHub, vem em três partes. Baixe todos os arquivos para a mesma pasta.</p>
+  <table class="files">
+    <thead><tr><th scope="col">Arquivo</th><th scope="col">Tamanho</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://github.com/big-windowmaker/build-iso/releases/download/big-windowmaker_RC3_2026-12-25_k618-r114/big-windowmaker_RC3_2026-12-25_k618-r114.iso.7z.001">big-windowmaker_RC3_2026-12-25_k618-r114.iso.7z.001</a></td><td>2,10 GB</td></tr>
+      <tr><td><a href="https://github.com/big-windowmaker/build-iso/releases/download/big-windowmaker_RC3_2026-12-25_k618-r114/big-windowmaker_RC3_2026-12-25_k618-r114.iso.7z.002">big-windowmaker_RC3_2026-12-25_k618-r114.iso.7z.002</a></td><td>2,10 GB</td></tr>
+      <tr><td><a href="https://github.com/big-windowmaker/build-iso/releases/download/big-windowmaker_RC3_2026-12-25_k618-r114/big-windowmaker_RC3_2026-12-25_k618-r114.iso.7z.003">big-windowmaker_RC3_2026-12-25_k618-r114.iso.7z.003</a></td><td>1,17 GB</td></tr>
+      <tr><td><a href="https://github.com/big-windowmaker/build-iso/releases/download/big-windowmaker_RC3_2026-12-25_k618-r114/SHA256SUMS">SHA256SUMS</a></td><td>1 kB</td></tr>
+    </tbody>
+  </table>
+  <p>SHA-256 da ISO: <code>81b07a8d601202f0921d7710efd6f75b602bdffb065ad21fb041da3f0b7caa46</code></p>
+  <p class="note"><strong>Desligue o Secure Boot</strong> no firmware antes de iniciar pelo pendrive: a ISO não traz o carregador assinado que ele exige. Faça backup antes de instalar.</p>
+  <p>As ISOs saem como <em>pre-release</em>, que o atalho “latest” do GitHub ignora. Para ver se há uma versão mais nova, abra a <a href="https://github.com/big-windowmaker/build-iso/releases">lista de releases</a>.</p>
+  <h3>Requisitos</h3>
+  <table>
+    <thead><tr><td></td><th scope="col">Mínimo</th><th scope="col">Recomendado</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Processador</th><td>x86_64</td><td>2 núcleos ou mais</td></tr>
+      <tr><th scope="row">Memória</th><td>2 GiB</td><td>4 GiB ou mais</td></tr>
+      <tr><th scope="row">Disco</th><td>20 GB</td><td>40 GB ou mais</td></tr>
+      <tr><th scope="row">Firmware</th><td>UEFI ou BIOS (Legacy)</td><td>UEFI</td></tr>
+      <tr><th scope="row">Vídeo</th><td>placa com driver no Linux</td><td>aceleração 3D, para o Wayland</td></tr>
+      <tr><th scope="row">Pendrive</th><td>8 GB</td><td>8 GB ou mais, USB 3</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section aria-labelledby="funcionalidades">
+  <h2 id="funcionalidades">Funcionalidades</h2>
+  <ul class="features">
+    <li><svg class="tile" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 8h36v30h-36z" fill="#c9c9c9" stroke="#222" stroke-width="1.5"/><path d="M5 8h36v7h-36z"/><path d="M23 25h36v30h-36z" fill="#2d85c6" stroke="#222" stroke-width="1.5"/><path d="M23 25h36v7h-36z"/></svg><h3>Duas sessões, a mesma cara</h3>
+      <p>Window Maker no X11 (padrão, estável) e wlmaker no Wayland (experimental), com o mesmo tema, menus e atalhos. <kbd>F2</kbd> alterna no login, que lembra a sua escolha.</p></li>
+    <li><img class="tile" src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/clip.svg" alt="" loading="lazy"><h3>Dock, Clip e dockapps</h3>
+      <p>Dock com relógio, bandeja, volume, CPU, memória e rede; Clip no canto; e cerca de 30 dockapps clássicos, como wmcube, wmglobe, wmweather e wmmoonclock, em <i>Configurações &gt; Dockapps</i>. Arraste o ícone de um programa aberto para fixá-lo no Dock.</p></li>
+    <li><svg class="tile" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 9h54v46H5z" fill="#222"/><path d="M8 12h27v40H8z" fill="#2d85c6"/><path d="M38 12h18v18.5H38z" fill="#d8d8d8"/><path d="M38 33.5h18V52H38z" fill="#d8d8d8"/></svg><h3>WMake Zones</h3>
+      <p>Zonas de encaixe ao arrastar e mosaico automático (<kbd>Super+Shift+Z</kbd>), com vários monitores e layouts seus. No Wayland, a Rolagem contínua (<kbd>Super+Shift+R</kbd>) põe as janelas em colunas numa faixa que rola, com visão geral, áreas de trabalho dinâmicas e gestos no touchpad.</p></li>
+    <li><img class="tile" src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/tabbed-dock.svg" alt="" loading="lazy"><h3>Dock com Abas</h3>
+      <p>Uma prateleira horizontal com abas, inspirada no OPENSTEP 4.0 beta: lançadores, janelas abertas, favoritos e Lixeira.</p></li>
+    <li><img class="tile" src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/timer.svg" alt="" loading="lazy"><h3>Relógio e Calendário</h3>
+      <p>No Dock, a hora, a data e o próximo compromisso; parar o ponteiro abre a agenda. Vistas de dia, semana, mês, ano e agenda, com calendários locais, ICS/WebCal e CalDAV.</p></li>
+    <li><svg class="tile" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="#f6f6f6" stroke="#222" stroke-width="2"/><path d="M32 9a23 23 0 0 1 0 46z" fill="#222"/></svg><h3>Claro ou escuro</h3>
+      <p><i>Aparência &gt; Tema claro</i> ou <i>Tema escuro</i> muda janelas, menus, Dock, GTK 2/3/4, libadwaita e Qt de uma vez.</p></li>
+    <li><img class="tile" src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/draw.svg" alt="" loading="lazy"><h3>Tudo no estilo NeXTSTEP</h3>
+      <p>Barras de título do Window Maker em GTK, Qt, Firefox e VSCodium, ícones redesenhados, e GRUB, Plymouth, login e bloqueio no mesmo estilo.</p></li>
+    <li><img class="tile" src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/notepad.svg" alt="" loading="lazy"><h3>Área de transferência</h3>
+      <p><kbd>Super+V</kbd> abre o histórico de textos, imagens, arquivos, links e HTML, com busca, favoritos, edição e modo privado. O menu <i>Recentes</i> traz programas, arquivos e pastas.</p></li>
+    <li><img class="tile" src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/magnify.svg" alt="" loading="lazy"><h3>Acessibilidade</h3>
+      <p>Leitor de tela Orca (<kbd>Super+Alt+S</kbd>), Narrador que lê o texto selecionado (<kbd>Alt+V</kbd>), lupa (<kbd>Ctrl+Alt+roda</kbd>) e teclado na tela.</p></li>
+    <li><svg class="tile" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 18h56v30H4z" fill="#dcdcdc" stroke="#222" stroke-width="1.5"/><path d="M9 25.5h47M9 33h47" stroke="#444" stroke-width="5" stroke-dasharray="5 2"/><path d="M9 40.5h5M18 40.5h28M50 40.5h5" stroke="#444" stroke-width="5"/></svg><h3>Big Keyboard</h3>
+      <p>Teclado na tela ABNT2, US e US internacional, com painel Fn e emojis, também no bloqueio. Digitação pelo controle (Xbox, DualShock, DualSense, Steam Deck), controle na tela sobre os jogos e toque remoto pelo celular (Moonlight + Sunshine).</p></li>
+    <li><svg class="tile" aria-hidden="true"><use href="#icon-display"/></svg><h3>Monitores</h3>
+      <p>Resolução, disposição e perfis, com volta automática em 15 s se algo der errado. Tempos próprios para desligar o monitor (X11), bloquear e suspender, sem interromper vídeos e jogos que pedem a tela ligada.</p></li>
+    <li><svg class="tile" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="18" fill="none" stroke="#222" stroke-width="16"/><circle cx="32" cy="32" r="18" fill="none" stroke="#f6f6f6" stroke-width="13"/><circle cx="32" cy="32" r="18" fill="none" stroke="#c3272e" stroke-width="13" stroke-dasharray="14.14 14.14" stroke-dashoffset="7.07"/></svg><h3>Recuperação do sistema</h3>
+      <p>Uma sessão no login que encontra disco cheio, falta de internet, atualização interrompida ou defeito de vídeo e leva ao conserto. Devolve o desktop ao padrão guardando o que troca, com pontos de restauração e <i>Liberar espaço</i>.</p></li>
+    <li><img class="tile" src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/write.svg" alt="" loading="lazy"><h3>Relatar problema</h3>
+      <p><i>Sessão &gt; Relatar problema</i> reúne versões, placa de vídeo, monitores e erros recentes, sem nome de usuário, nome do computador, pastas, IPs ou e-mails. Você confere o texto inteiro; nada é enviado sem você.</p></li>
+    <li><svg class="tile" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5l23 8v17c0 14-10 24-23 29C19 54 9 44 9 30V13z" fill="#2d85c6" stroke="#222" stroke-width="2"/><path d="M32 5l23 8v17c0 14-10 24-23 29z" opacity=".2"/><path d="M20 31l9 9 16-18" fill="none" stroke="#fff" stroke-width="6"/></svg><h3>Segurança e base sólida</h3>
+      <p>Firewall ligado, espelhos só por HTTPS, Btrfs com <code>@</code> e <code>@home</code> e zram. O instalador funciona sem internet e já instala drivers NVIDIA, Broadcom e de máquina virtual.</p></li>
+    <li><svg class="tile" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 8h48v48H8z" fill="#8f8f8f" stroke="#222" stroke-width="1.5"/><path d="M14 11h36v36H14z" fill="#ececec"/><path d="M37 17a13 13 0 1 0 6 19 11.5 11.5 0 0 1-6-19z" fill="#3b3f6b"/></svg><h3>Teclado Sun Type 6 USB</h3>
+      <p>Com o pacote opcional <code>big-wm-sun-type6</code>, Copy, Paste, Undo, Find e as outras teclas especiais agem no programa em foco, e a lua bloqueia a tela. Volume e brilho de qualquer teclado aparecem na tela.</p></li>
+    <li><svg class="tile" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 5v54M28 5v54M36 5v54M44 5v54M5 20h54M5 28h54M5 36h54M5 44h54" stroke="#777" stroke-width="3"/><path d="M12 12h40v40H12z" fill="#262626" stroke="#000"/><circle cx="19" cy="19" r="2.5" fill="#999"/><path d="M20 40l8-9 6 5 10-13" fill="none" stroke="#5fc46a" stroke-width="3.5"/></svg><h3>Leve de verdade</h3>
+      <p>Cerca de 300 MiB na sessão X11 (PSS) e 950 MiB no sistema todo, cinco minutos depois do login, numa máquina virtual de 4 GiB. Roda num Celeron 847, de 2011.</p></li>
+  </ul>
+</section>
+
+<section aria-labelledby="capturas">
+  <h2 id="capturas">Capturas de tela</h2>
+  <div class="shots">
+    <figure><a href="https://raw.githubusercontent.com/big-windowmaker/.github/main/profile/images/rc1-x11-menu.png"><img src="https://raw.githubusercontent.com/big-windowmaker/.github/main/profile/images/rc1-x11-menu.png" width="1280" height="800" loading="lazy" alt="Sessão X11: menu raiz com Aplicativos e Internet abertos, um terminal, o Clip à esquerda, o Dock à direita e o Dock com Abas embaixo"></a>
+      <figcaption>Sessão X11, com o menu raiz aberto</figcaption></figure>
+    <figure><a href="https://raw.githubusercontent.com/big-windowmaker/.github/main/profile/images/rc1-wayland-area-de-trabalho.png"><img src="https://raw.githubusercontent.com/big-windowmaker/.github/main/profile/images/rc1-wayland-area-de-trabalho.png" width="1280" height="800" loading="lazy" alt="Sessão Wayland com o wlmaker: o mesmo menu, o Dock, o Clip com dockapps e o Dock com Abas"></a>
+      <figcaption>Sessão Wayland, com o wlmaker</figcaption></figure>
+    <figure><a href="https://raw.githubusercontent.com/big-windowmaker/.github/main/profile/images/x11-tema-escuro.png"><img src="https://raw.githubusercontent.com/big-windowmaker/.github/main/profile/images/x11-tema-escuro.png" width="1280" height="800" loading="lazy" alt="Tema escuro na sessão X11: terminal, gerenciador de arquivos e Dock com Abas em cinza-escuro"></a>
+      <figcaption>Tema escuro em todos os programas</figcaption></figure>
+    <figure><a href="https://raw.githubusercontent.com/big-windowmaker/.github/main/profile/images/x11-mosaico.png"><img src="https://raw.githubusercontent.com/big-windowmaker/.github/main/profile/images/x11-mosaico.png" width="1280" height="800" loading="lazy" alt="Mosaico automático: um terminal à esquerda e dois gerenciadores de arquivos empilhados à direita"></a>
+      <figcaption>Mosaico automático com o WMake Zones</figcaption></figure>
+  </div>
+</section>
+
+<section aria-labelledby="programas">
+  <h2 id="programas">Programas e repositórios</h2>
+  <table>
+    <thead><tr><th scope="col">Repositório</th><th scope="col">O que é</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://github.com/big-windowmaker/big-wm">big-wm</a></td><td>Sessões, configuração padrão, temas e integração do desktop</td></tr>
+      <tr><td><a href="https://github.com/big-windowmaker/packages">packages</a></td><td>PKGBUILDs: Window Maker, wlmaker, wmake-zones e dockapps</td></tr>
+      <tr><td><a href="https://github.com/big-windowmaker/wmake-zones">wmake-zones</a></td><td>Zonas de encaixe, mosaico e Rolagem</td></tr>
+      <tr><td><a href="https://github.com/big-windowmaker/tabbed-dock">tabbed-dock</a></td><td>Dock horizontal com abas</td></tr>
+      <tr><td><a href="https://github.com/big-windowmaker/big-wm-clock-calendar">big-wm-clock-calendar</a></td><td>Relógio e Calendário do Dock, com agenda ICS e CalDAV</td></tr>
+      <tr><td><a href="https://github.com/big-windowmaker/big-keyboard">big-keyboard</a></td><td>Teclado virtual, digitação pelo controle e controle na tela</td></tr>
+      <tr><td><a href="https://github.com/big-windowmaker/big-wm-display-resolution">big-wm-display-resolution</a></td><td>Monitores, perfis, reversão segura e inatividade</td></tr>
+      <tr><td><a href="https://github.com/big-windowmaker/big-recovery">big-recovery</a></td><td>Recuperação do sistema, pontos de restauração e liberação de espaço</td></tr>
+      <tr><td><a href="https://github.com/big-windowmaker/big-trust-alt">big-trust-alt</a></td><td>Abrir programas do Windows com segurança e encontrar alternativas para Linux</td></tr>
+      <tr><td><a href="https://github.com/big-windowmaker/keyboard-sun-microsystem-model-type-6">keyboard-sun-microsystem-model-type-6</a></td><td>Teclado Sun Type 6 USB</td></tr>
+      <tr><td><a href="https://github.com/big-windowmaker/repo">repo</a></td><td>Repositório pacman assinado <code>[big-wm]</code></td></tr>
+      <tr><td><a href="https://github.com/big-windowmaker/build-iso">build-iso</a></td><td>Geração da ISO e testes em QEMU (BIOS e UEFI) e no Calamares</td></tr>
+      <tr><td><a href="https://github.com/big-windowmaker/iso-profiles">iso-profiles</a>, <a href="https://github.com/big-windowmaker/biglinux-livecd">biglinux-livecd</a></td><td>Perfil da edição, sessão live e instalador</td></tr>
+      <tr><td><a href="https://github.com/big-windowmaker/wmaker">wmaker</a>, <a href="https://github.com/big-windowmaker/wlmaker">wlmaker</a></td><td>Forks para as correções enviadas aos projetos originais</td></tr>
+      <tr><td><a href="https://github.com/big-windowmaker/.github">.github</a></td><td>Perfil da organização, arquitetura e planejamento</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section aria-labelledby="changelog">
+  <h2 id="changelog">Changelog</h2>
+  <dl class="changelog">
+    <dt>RC 3 <time datetime="2026-12-25">25/12/2026</time></dt>
+    <dd>Recuperação do sistema refeita para o Big WindowMaker, login que volta à sua sessão depois dela, Thunar que arrasta arquivos para Flatpaks e sessão Wayland mais estável. big-wm 1.4.2.</dd>
+    <dt>RC 2 <time datetime="2026-12-20">20/12/2026</time></dt>
+    <dd>Narrador (<kbd>Alt+V</kbd>), Dock e Clip arrastáveis entre monitores no Wayland e teclado Sun Type 6 USB. big-wm 1.4.0.</dd>
+    <dt>RC 1 <time datetime="2026-12-13">13/12/2026</time></dt>
+    <dd>Relógio e Calendário no Dock, Rolagem contínua no Wayland, menu Recentes e área de transferência com imagens, arquivos e modo privado. big-wm 1.3.1.</dd>
+    <dt>Beta 3 <time datetime="2026-12-07">07/12/2026</time></dt>
+    <dd>Revisão completa da sessão: bloqueio de tela, notificações, menus e Dock mais robustos, e AirPlay só na rede local. big-wm 1.2.0.</dd>
+    <dt>Beta 2 <time datetime="2026-12-02">02/12/2026</time></dt>
+    <dd>Tempos de inatividade para monitor, bloqueio e suspensão, e registro da sessão Wayland que caiu.</dd>
+    <dt>Beta 1 <time datetime="2026-11-27">27/11/2026</time></dt>
+    <dd>Drivers proprietários na instalação, espelhos só por HTTPS e leitor de tela Orca nas duas sessões.</dd>
+    <dt>Alpha <time datetime="2026-11">06 a 26/11/2026</time></dt>
+    <dd>As primeiras ISOs: login wdm, instalação sem internet, teclado virtual, histórico do <kbd>Super+V</kbd>, firewall ligado e repositório assinado.</dd>
+  </dl>
+  <p>Quem já instalou recebe as novidades por atualização. As notas completas estão no <a href="https://github.com/big-windowmaker">perfil da organização</a>.</p>
+</section>
+
+<section aria-labelledby="howto">
+  <h2 id="howto">How-to</h2>
+  <ol>
+    <li><strong>Baixe</strong> as três partes <code>.7z</code> e o <code>SHA256SUMS</code> para a mesma pasta.</li>
+    <li><strong>Confira e junte.</strong> No Linux, com o pacote <code>7zip</code> instalado:
+<pre tabindex="0"><code>grep '\.7z\.' SHA256SUMS | sha256sum -c
+7z x big-windowmaker_RC3_2026-12-25_k618-r114.iso.7z.001
+grep '\.iso$' SHA256SUMS | sha256sum -c</code></pre>
+      No Windows, use <a href="https://www.7-zip.org/">7-Zip</a> &gt; <i>Extrair aqui</i> na parte <code>.001</code> e compare com <code>Get-FileHash</code> no PowerShell. No macOS, <code>brew install sevenzip</code>, <code>7zz x</code> e <code>shasum -a 256</code>.</li>
+    <li><strong>Grave num pendrive</strong> de 8 GB com <a href="https://etcher.balena.io/">balenaEtcher</a>, <a href="https://www.ventoy.net/">Ventoy</a>, <a href="https://rufus.ie/">Rufus</a> (em modo Imagem DD) ou <code>dd</code>. Os dados do pendrive são apagados.</li>
+    <li><strong>Desligue o Secure Boot</strong> no firmware do computador.</li>
+    <li><strong>Inicie pelo pendrive</strong> no menu de boot (F12, F11, F10, F8 ou Esc), de preferência pela entrada UEFI; BIOS também funciona.</li>
+    <li><strong>Teste no modo live.</strong> Ele entra direto e pergunta idioma, teclado e tema. Se pedir senha: usuário <code>bigwindowmaker</code>, senha <code>big</code>. Nada muda no disco até você instalar.</li>
+    <li><strong>Instale</strong> pelo ícone <i>Instalar o sistema</i>, no Dock com Abas. O Calamares leva de 5 a 15 minutos e não precisa de internet. Faça backup antes: <i>Apagar disco</i> apaga o disco inteiro.</li>
+    <li><strong>Escolha a sessão</strong> no login: <kbd>F2</kbd> alterna entre X11, Wayland e Recuperação do sistema.</li>
+    <li><strong>Atualize</strong> tudo, sistema e desktop, com um comando:
+<pre tabindex="0"><code>sudo pacman -Syu</code></pre></li>
+    <li><strong>Precisa de ajuda?</strong> Pergunte no <a href="https://forum.biglinux.com.br/t/big-windowmaker">fórum do BigLinux</a> ou use <i>Sessão &gt; Relatar problema</i>.</li>
+  </ol>
+  <details>
+    <summary>Atalhos principais</summary>
+    <table>
+      <thead><tr><th scope="col">Ação</th><th scope="col">Atalho</th></tr></thead>
+      <tbody>
+        <tr><td>Menu principal</td><td>clique direito na área de trabalho ou F12</td></tr>
+        <tr><td>Buscar aplicativos</td><td>Alt+Espaço</td></tr>
+        <tr><td>Terminal</td><td>Ctrl+Alt+T</td></tr>
+        <tr><td>Arquivos</td><td>Super+E</td></tr>
+        <tr><td>Alternar e fechar janelas</td><td>Alt+Tab, Alt+F4</td></tr>
+        <tr><td>Histórico da área de transferência</td><td>Super+V</td></tr>
+        <tr><td>Bloquear a tela</td><td>Super+L</td></tr>
+        <tr><td>Capturar tela, janela ou área</td><td>Print, Alt+Print, Shift+Print</td></tr>
+        <tr><td>Leitor de tela Orca</td><td>Super+Alt+S</td></tr>
+        <tr><td>Narrador</td><td>Alt+V</td></tr>
+        <tr><td>Ampliar a tela</td><td>Ctrl+Alt+roda do mouse</td></tr>
+        <tr><td>Escolher a zona</td><td>Super+Z</td></tr>
+        <tr><td>Mover para a zona ao lado</td><td>Super+Ctrl+setas</td></tr>
+        <tr><td>Mosaico automático</td><td>Super+Shift+Z</td></tr>
+        <tr><td>Rolagem de janelas</td><td>Super+Shift+R</td></tr>
+      </tbody>
+    </table>
+  </details>
+</section>
+
+<section aria-labelledby="historia">
+  <h2 id="historia">História</h2>
+  <p>O Window Maker nasceu em 1997, criado pelo brasileiro Alfredo Kojima com inspiração no NeXTSTEP. Rafael Ruscher e Barnabé Di Kartola o trazem de volta como desktop completo sobre o BigLinux, distribuição brasileira que existe desde 2004. O wlmaker, de Philipp Kaeser, leva a mesma filosofia ao Wayland, e o projeto conta com o apoio de Bruno Gonçalves e Tales A. Mendonça.</p>
+  <p><em>“Não estamos apenas revivendo o passado. Estamos construindo o futuro sem esquecer nossas raízes. Algumas tecnologias envelhecem. Outras se tornam clássicos!”</em></p>
+</section>
+
+<section aria-labelledby="comunidade">
+  <h2 id="comunidade">Comunidade e contato</h2>
+  <p>O ponto de encontro é o <strong><a href="https://forum.biglinux.com.br/t/big-windowmaker">tópico do Big WindowMaker no fórum do BigLinux</a></strong>: dúvidas, capturas de tela, sugestões e relatos. Testar a RC 3 em hardware real é a contribuição que mais ajuda agora.</p>
+  <ul>
+    <li><a href="https://github.com/big-windowmaker">GitHub da organização</a>: código, issues e o <a href="https://github.com/big-windowmaker/.github/blob/main/CONTRIBUTING.md">guia de contribuição</a></li>
+    <li><a href="https://github.com/big-windowmaker/.github/blob/main/SECURITY.md">Falhas de segurança</a>: relate em particular, nunca numa issue pública</li>
+    <li><a href="https://www.reddit.com/r/windowmaker/comments/1ytelha/david_maciejak_suggested_i_share_this_here_big/">r/windowmaker</a>: a apresentação do projeto no Reddit</li>
+  </ul>
+  <h3 id="contato">Mantenedores</h3>
+  <ul>
+    <li>Rafael Ruscher: <a href="mailto:rruscher@gmail.com">rruscher@gmail.com</a></li>
+    <li>Barnabé Di Kartola: <a href="mailto:barnabedikartola@gmail.com">barnabedikartola@gmail.com</a></li>
+  </ul>
+</section>
+
+<section aria-labelledby="faq">
+  <h2 id="faq">Perguntas frequentes</h2>
+  <details><summary>X11 ou Wayland?</summary>
+    <p>X11 para o dia a dia: é a sessão padrão e a mais completa. O Wayland é experimental; se não abrir ou ficar lento, volte ao X11 com <kbd>F2</kbd> no login. Com placas NVIDIA, prefira o X11.</p></details>
+  <details><summary>Roda no meu computador antigo?</summary>
+    <p>Se for de 64 bits e tiver 2 GiB de memória, sim; 4 GiB é o recomendado. Experimente antes no modo live.</p></details>
+  <details><summary>Preciso desligar o Secure Boot?</summary>
+    <p>Sim, também em máquina virtual. Com ele ligado, o firmware recusa o boot da ISO.</p></details>
+  <details><summary>O computador não inicia pelo pendrive</summary>
+    <p>Confira o Secure Boot, a entrada escolhida no menu de boot e o SHA-256 da ISO: um download corrompido dá esse sintoma. Se usou o Rufus, grave de novo em modo Imagem DD.</p></details>
+  <details><summary>O 7-Zip diz que o arquivo está incompleto</summary>
+    <p>Falta uma das três partes ou uma veio com o tamanho errado. Deixe as três na mesma pasta, com os nomes originais, e baixe de novo a que falhar na conferência.</p></details>
+  <details><summary>Tela preta depois do menu de boot</summary>
+    <p>Escolha <i>2 - Start without proprietary drivers</i> ou uma das opções de <i>3 - More boot options and hardware fixes</i>.</p></details>
+  <details><summary>A área de trabalho não abre depois do login</summary>
+    <p>No login, aperte <kbd>F2</kbd> até aparecer <i>Recuperação do sistema</i> e entre com a sua senha. Ela mostra o que está errado, na ordem em que convém consertar.</p></details>
+  <details><summary>Posso instalar ao lado do Windows?</summary>
+    <p>Sim. Faça backup, reduza a partição pelo próprio Windows e escolha <i>Particionamento manual</i>: a raiz em Btrfs no espaço livre e a partição EFI existente em <code>/boot/efi</code>, sem formatar. Os dois sistemas precisam usar o mesmo modo, UEFI ou BIOS.</p></details>
+  <details><summary>Como testo numa máquina virtual?</summary>
+    <p>No virt-manager ou no GNOME Boxes: 4 GiB de memória, 2 CPUs, disco de 40 GB e vídeo Virtio. No VirtualBox: Arch Linux 64-bit e vídeo VMSVGA com 128 MB.</p></details>
+  <details><summary>Como atualizo?</summary>
+    <p>Com <code>sudo pacman -Syu</code> ou em <i>Adicionar/remover programas</i>. O repositório assinado <code>[big-wm]</code> já vem configurado.</p></details>
+  <details><summary>Onde relato um problema?</summary>
+    <p>No menu <i>Sessão &gt; Relatar problema</i>, que abre a issue preenchida no GitHub, ou direto nas <a href="https://github.com/big-windowmaker/big-wm/issues">issues do big-wm</a>.</p></details>
+</section>
+</main>
+
+<footer>
+  <p>Créditos: Alfredo Kojima (Window Maker), Philipp Kaeser (wlmaker), Bruno Gonçalves (BigLinux), Tales A. Mendonça (BigCommunity), Rafael Ruscher e Barnabé Di Kartola (Big WindowMaker) e as comunidades BigLinux, BigCommunity, Window Maker e GNUstep.</p>
+  <p>Software livre: GPL-2.0-or-later na maioria dos <a href="https://github.com/big-windowmaker">repositórios</a>, GPL-3.0 em alguns, como build-iso e biglinux-livecd, e 0BSD nos PKGBUILDs.</p>
+</footer>
+<div class="resizebar" aria-hidden="true"><i></i><i></i><i></i></div>
+</div>
 </body>
 </html>
