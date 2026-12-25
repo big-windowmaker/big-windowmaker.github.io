@@ -293,6 +293,90 @@ html[data-theme="dark"] footer{color:#c9c9d4}
   .dock a,.dock button{width:52px;height:52px;border-top:1px solid #000}
   .museum{grid-template-columns:1fr}
 }
+
+/* ===== Hero animado: desktop Big WindowMaker + ainda mais windowmaker.org ===== */
+.marquee,.counter{display:none}
+.museum{grid-template-columns:1fr}
+.hero-anim{
+  position:relative;overflow:hidden;border:1px solid #000;
+  background:#52566f;aspect-ratio:16/8.2;min-height:270px;
+  box-shadow:inset 1px 1px 0 #e8e8e8,inset -1px -1px 0 #333,
+             0 8px 26px rgba(0,0,0,.4);
+  font-family:Helvetica,Arial,sans-serif;
+}
+.ha-window{
+  position:absolute;left:6%;top:9%;width:74%;
+  background:#aaa;border:1px solid #000;
+  box-shadow:inset 1px 1px 0 #eee,inset -1px -1px 0 #555,6px 8px 18px rgba(0,0,0,.45);
+  animation:ha-open 14s ease-in-out infinite;transform-origin:20% 0;
+}
+.ha-title{
+  background:linear-gradient(180deg,#3a3a3a,#000);color:#fff;
+  font-weight:700;font-size:.8rem;text-align:center;padding:4px 26px;position:relative;
+}
+.ha-title i{position:absolute;top:2px;width:15px;height:15px;line-height:14px;font-style:normal;
+  background:linear-gradient(180deg,#8a8a8a,#4a4a4a);border:1px solid #000;
+  box-shadow:inset 1px 1px 0 #d8d8d8;font-size:.65rem}
+.ha-title i.l{left:4px}.ha-title i.r{right:4px}
+.ha-window img{display:block;width:100%;height:auto}
+.ha-term{
+  background:#101018;color:#7ee787;font-family:"Courier New",monospace;
+  font-size:.78rem;padding:5px 9px;white-space:nowrap;overflow:hidden;
+}
+.ha-term b{animation:ha-blink 1s steps(1) infinite;font-weight:400}
+.ha-dock{position:absolute;right:0;top:0;display:flex;flex-direction:column}
+.ha-dock span{
+  width:52px;height:52px;display:grid;place-items:center;font-size:1.45rem;
+  background:linear-gradient(180deg,#c9c9c9,#8f8f8f);border:1px solid #000;border-top:0;
+  box-shadow:inset 1px 1px 0 #f2f2f2,inset -1px -1px 0 #555;
+  animation:ha-dockin 14s ease-in-out infinite;
+}
+.ha-dock span img{width:38px;height:38px}
+.ha-dock span:nth-child(2){animation-delay:.15s}.ha-dock span:nth-child(3){animation-delay:.3s}
+.ha-dock span:nth-child(4){animation-delay:.45s}.ha-dock span:nth-child(5){animation-delay:.6s}
+.ha-dock span:nth-child(6){animation-delay:.75s}
+.ha-clip{
+  position:absolute;left:10px;top:10px;width:52px;height:52px;display:grid;place-items:center;
+  font-size:1.4rem;background:linear-gradient(180deg,#c9c9c9,#8f8f8f);
+  border:1px solid #000;box-shadow:inset 1px 1px 0 #f2f2f2,inset -1px -1px 0 #555;
+  animation:ha-dockin 14s ease-in-out infinite;
+}
+.ha-menu{
+  position:absolute;right:64px;top:16%;width:172px;background:#aaa;color:#111;
+  border:1px solid #000;box-shadow:inset 1px 1px 0 #eee,inset -1px -1px 0 #555,
+  5px 6px 14px rgba(0,0,0,.45);font-size:.82rem;
+  animation:ha-menu 14s ease-in-out infinite;
+}
+.ha-menu b{display:block;background:linear-gradient(180deg,#3a3a3a,#000);color:#fff;
+  text-align:center;padding:4px;font-size:.8rem}
+.ha-menu span{display:block;padding:4px 10px}
+.ha-menu span.hl{animation:ha-hl 14s steps(1) infinite}
+.ha-caption{
+  position:absolute;left:6%;bottom:4%;color:#fff;font-weight:700;font-size:.85rem;
+  text-shadow:1px 2px 3px rgba(0,0,0,.7);animation:ha-cap 14s ease-in-out infinite;
+}
+@keyframes ha-open{
+  0%{transform:scale(.55);opacity:0}8%{transform:scale(1.02);opacity:1}
+  12%,88%{transform:scale(1);opacity:1}96%,100%{transform:scale(.96);opacity:0}
+}
+@keyframes ha-dockin{
+  0%{transform:translateX(60px);opacity:0}10%,90%{transform:none;opacity:1}
+  97%,100%{transform:translateX(60px);opacity:0}
+}
+@keyframes ha-menu{
+  0%,18%{opacity:0;transform:translateY(-8px)}26%,74%{opacity:1;transform:none}
+  82%,100%{opacity:0;transform:translateY(-8px)}
+}
+@keyframes ha-hl{
+  0%,30%{background:transparent;color:#111}38%,58%{background:#000;color:#fff}
+  66%,100%{background:transparent;color:#111}
+}
+@keyframes ha-blink{50%{opacity:0}}
+@keyframes ha-cap{0%,55%{opacity:0}68%,92%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .ha-window,.ha-dock span,.ha-clip,.ha-menu,.ha-caption,.ha-term b{animation:none}
+}
+.welcome h1{font-family:Helvetica,Arial,sans-serif;font-size:1.65rem}
 </style>
 </head>
 <body>
@@ -325,37 +409,38 @@ html[data-theme="dark"] footer{color:#c9c9d4}
       <img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/logo/big-wm.svg" alt="" width="74" height="74">
     </div>
 
-    <div class="board" aria-label="Opening hours">
-      <h2>OPENING HOURS:</h2>
-      <table>
-        <tr><td>MONDAY</td><td>00:00 – 00:00</td></tr>
-        <tr><td>TUESDAY</td><td>00:00 – 00:00</td></tr>
-        <tr><td>WEDNESDAY</td><td>00:00 – 00:00</td></tr>
-        <tr><td>THURSDAY</td><td>00:00 – 00:00</td></tr>
-        <tr><td>FRIDAY</td><td>00:00 – 00:00</td></tr>
-        <tr><td>SATURDAY</td><td>00:00 – 00:00</td></tr>
-        <tr><td>SUNDAY</td><td>00:00 – 00:00</td></tr>
-      </table>
-      <p class="free">CLOSED DURING BRAZILIAN CARNIVAL<br>FREE ENTRANCE</p>
+    <div class="hero-anim" role="img" aria-label="Animation of the Big WindowMaker desktop: window opening, Dock, Clip and root menu">
+      <div class="ha-clip">📌</div>
+      <div class="ha-window">
+        <div class="ha-title"><i class="l">□</i>Big WindowMaker RC 3<i class="r">×</i></div>
+        <img src="https://raw.githubusercontent.com/big-windowmaker/.github/main/profile/images/rc1-x11-menu.png" alt="">
+        <div class="ha-term">$ big-windowmaker --x11 --wayland <b>▌</b></div>
+      </div>
+      <div class="ha-menu"><b>Big WindowMaker</b><span class="">Programs ▸</span><span class="hl">Windows ▸</span><span class="">Workspaces ▸</span><span class="">Themes ▸</span><span class="">Exit</span></div>
+      <div class="ha-dock">
+        <span><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/logo/big-wm.svg" alt=""></span><span>🕐</span><span>📁</span>
+        <span>🌐</span><span>🎵</span><span>⚙️</span>
+      </div>
+      <div class="ha-caption">RC 3 · X11 + Wayland · about 300 MiB</div>
     </div>
 
     <div class="welcome">
-      <h1>Welcome to <span class="rule">the museum</span></h1>
+      <h1>Introduction</h1>
       <p><strong>The past meets the future:</strong> Window Maker as a complete
       desktop, on <strong>X11</strong> and <strong>Wayland</strong>,
       on top of <strong>BigLinux</strong> — the elegance of NeXTSTEP with the
       integration of a modern system, using about
       <strong>300&nbsp;MiB of memory</strong>.</p>
-      <p>You are about to enter the Big WindowMaker. Explore an interactive and
-      ever-growing collection about Window Maker and its remarkable graphic
-      interface. By the way, we don't have a building: our collection lives
-      on your computer — from 2011 or from today. Aside from that, it's a
-      museum like any other, with curators, a permanent collection, temporary
-      exhibitions and different wings. Your name can go on the wall: just test
-      RC&nbsp;3 and tell us what you found. We might even open a gift shop.
-      There, we've said it.</p>
-      <p>We will be closed during the Brazilian Carnival, for obvious reasons. 🇧🇷</p>
-      <div class="cta">
+      <p>The key features of Big WindowMaker are:</p>
+      <ul>
+        <li>Full Window Maker on X11 and wlmaker on Wayland, chosen at login</li>
+        <li>Lightweight and blazing fast: about 300 MiB per session</li>
+        <li>Dock, Clip, root menu and dockapps, just like 1997</li>
+        <li>Current BigLinux programs already integrated and configured</li>
+        <li>Updates from the signed [big-wm] repository</li>
+        <li>Free and open source, made in Brazil</li>
+      </ul>
+            <div class="cta">
         <a class="btn btn-big" href="#download">💾 DOWNLOAD RC 3</a>
         <a class="btn btn-black" href="#exposicoes">VISIT THE COLLECTION ▶</a>
       </div>
