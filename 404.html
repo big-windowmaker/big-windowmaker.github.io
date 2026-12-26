@@ -7,9 +7,9 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/logo/big-wm.svg">
 <style>
-:root { color-scheme: light dark; --desk: #52566f; --face: #aaa; --light: #e8e8e8; --dark: #555; --ink: #000; --link: #1a3b5c; }
+:root { color-scheme: light dark; --desk: #52566f; --face: #aaa; --light: #e8e8e8; --dark: #555; --ink: #000; --link: #1a3b5c; --visited: #43285f; }
 @media (prefers-color-scheme: dark) {
-  :root { --desk: #2a2c3a; --face: #3a3a3d; --light: #6e6e73; --dark: #1a1a1c; --ink: #e6e6e6; --link: #a3c8ec; }
+  :root { --desk: #2a2c3a; --face: #3a3a3d; --light: #6e6e73; --dark: #1a1a1c; --ink: #e6e6e6; --link: #a3c8ec; --visited: #cbb5e8; }
 }
 * { box-sizing: border-box; }
 body {
@@ -40,6 +40,7 @@ main { padding: 1.5rem 2rem; }
 h1 { margin: 0 0 .75rem; font-size: 1.6rem; line-height: 1.2; }
 p { margin: 0 0 1rem; }
 a { color: var(--link); }
+a:visited { color: var(--visited); }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 </style>
 </head>
