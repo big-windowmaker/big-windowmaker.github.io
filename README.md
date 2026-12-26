@@ -9,6 +9,7 @@ pelo GitHub Pages a partir da branch `main`.
 | `en/index.html` | A mesma página em inglês |
 | `404.html` | Página de erro, nos dois idiomas |
 | `icons/` | Ícones originais em TIFF, convertidos para PNG |
+| `LICENSE` | GPL, versão 2 |
 
 Cada página é um arquivo único, com CSS e JavaScript embutidos, sem build,
 dependências, fontes externas ou rastreadores. As capturas vêm do repositório
@@ -45,7 +46,10 @@ Rode `python3 -m http.server` na pasta e abra <http://localhost:8000/>. Veja as
 duas páginas em 360 px de largura e em tela larga, nos temas claro e escuro, só
 com o teclado e com a redução de movimento ligada.
 
-## Origem e licença dos ícones
+## Licença
+
+Os textos, o HTML, o CSS e o JavaScript deste site são livres, sob a
+[GPL-2.0-or-later](LICENSE), como o `big-wm`. Os ícones têm origem própria:
 
 | Origem | Licença |
 |---|---|
