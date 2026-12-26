@@ -185,20 +185,22 @@ footer { padding-bottom: 1rem; font-size: .875rem; }
 .stage .terminal code { display: block; padding: 1cqw 1.2cqw 2.4cqw; background: #111; color: #ddd; font-size: 1.5cqw; white-space: nowrap; }
 .stage .cursor { display: inline-block; width: .6em; height: 1.1em; background: #ddd; vertical-align: text-bottom; }
 .stage .caption { right: 9cqw; bottom: 2.6cqw; color: #fff; font-size: 1.9cqw; font-weight: bold; }
-.anim.show-window .app { transition: transform .7s cubic-bezier(.2, .8, .3, 1), opacity .4s; }
-.anim.show-dock :is(.dockapps img, .clip) { transition: transform .5s ease-out, opacity .3s; }
-.anim.show-dock .dockapps img:nth-child(2) { transition-delay: .12s; }
-.anim.show-dock .dockapps img:nth-child(3) { transition-delay: .24s; }
-.anim.show-dock .dockapps img:nth-child(4) { transition-delay: .36s; }
-.anim.show-dock .dockapps img:nth-child(5) { transition-delay: .48s; }
-.anim.show-dock .dockapps img:nth-child(6) { transition-delay: .6s; }
-.anim.show-menu .menu, .anim.show-terminal .terminal, .anim.show-caption .caption { transition: opacity .3s; }
-.anim:not(.show-window) .app { opacity: 0; transform: scale(.6); }
-.anim:not(.show-dock) .dockapps img { opacity: 0; transform: translateX(100%); }
-.anim:not(.show-dock) .clip { opacity: 0; transform: translateX(-100%); }
-.anim:not(.show-menu) .menu, .anim:not(.show-terminal) .terminal, .anim:not(.show-caption) .caption { opacity: 0; }
-.anim:not(.show-pick) .menu .picked { background: none; color: inherit; box-shadow: inset 1px 1px 0 #e8e8e8, inset -1px -1px 0 #555; }
-.anim.show-terminal .cursor { animation: blink 1s step-end 5; }
+@media (prefers-reduced-motion: no-preference) {
+  .anim.show-window .app { transition: transform .7s cubic-bezier(.2, .8, .3, 1), opacity .4s; }
+  .anim.show-dock :is(.dockapps img, .clip) { transition: transform .5s ease-out, opacity .3s; }
+  .anim.show-dock .dockapps img:nth-child(2) { transition-delay: .12s; }
+  .anim.show-dock .dockapps img:nth-child(3) { transition-delay: .24s; }
+  .anim.show-dock .dockapps img:nth-child(4) { transition-delay: .36s; }
+  .anim.show-dock .dockapps img:nth-child(5) { transition-delay: .48s; }
+  .anim.show-dock .dockapps img:nth-child(6) { transition-delay: .6s; }
+  .anim.show-menu .menu, .anim.show-terminal .terminal, .anim.show-caption .caption { transition: opacity .3s; }
+  .anim:not(.show-window) .app { opacity: 0; transform: scale(.6); }
+  .anim:not(.show-dock) .dockapps img { opacity: 0; transform: translateX(100%); }
+  .anim:not(.show-dock) .clip { opacity: 0; transform: translateX(-100%); }
+  .anim:not(.show-menu) .menu, .anim:not(.show-terminal) .terminal, .anim:not(.show-caption) .caption { opacity: 0; }
+  .anim:not(.show-pick) .menu .picked { background: none; color: inherit; box-shadow: inset 1px 1px 0 #e8e8e8, inset -1px -1px 0 #555; }
+  .anim.show-terminal .cursor { animation: blink 1s step-end 5; }
+}
 @keyframes blink { 50% { opacity: 0; } }
 .hero button {
   position: absolute;
