@@ -185,14 +185,14 @@ footer { padding-bottom: 1rem; font-size: .875rem; }
 .stage .terminal code { display: block; padding: 1cqw 1.2cqw 2.4cqw; background: #111; color: #ddd; font-size: 1.5cqw; white-space: nowrap; }
 .stage .cursor { display: inline-block; width: .6em; height: 1.1em; background: #ddd; vertical-align: text-bottom; }
 .stage .caption { right: 9cqw; bottom: 2.6cqw; color: #fff; font-size: 1.9cqw; font-weight: bold; }
-.anim .app { transition: transform .7s cubic-bezier(.2, .8, .3, 1), opacity .4s; }
-.anim .dockapps img, .anim .clip { transition: transform .5s ease-out, opacity .3s; }
-.anim .dockapps img:nth-child(2) { transition-delay: .12s; }
-.anim .dockapps img:nth-child(3) { transition-delay: .24s; }
-.anim .dockapps img:nth-child(4) { transition-delay: .36s; }
-.anim .dockapps img:nth-child(5) { transition-delay: .48s; }
-.anim .dockapps img:nth-child(6) { transition-delay: .6s; }
-.anim .menu, .anim .terminal, .anim .caption { transition: opacity .3s; }
+.anim.show-window .app { transition: transform .7s cubic-bezier(.2, .8, .3, 1), opacity .4s; }
+.anim.show-dock :is(.dockapps img, .clip) { transition: transform .5s ease-out, opacity .3s; }
+.anim.show-dock .dockapps img:nth-child(2) { transition-delay: .12s; }
+.anim.show-dock .dockapps img:nth-child(3) { transition-delay: .24s; }
+.anim.show-dock .dockapps img:nth-child(4) { transition-delay: .36s; }
+.anim.show-dock .dockapps img:nth-child(5) { transition-delay: .48s; }
+.anim.show-dock .dockapps img:nth-child(6) { transition-delay: .6s; }
+.anim.show-menu .menu, .anim.show-terminal .terminal, .anim.show-caption .caption { transition: opacity .3s; }
 .anim:not(.show-window) .app { opacity: 0; transform: scale(.6); }
 .anim:not(.show-dock) .dockapps img { opacity: 0; transform: translateX(100%); }
 .anim:not(.show-dock) .clip { opacity: 0; transform: translateX(-100%); }
@@ -375,8 +375,8 @@ details > p { margin-left: 1.1rem; }
   const stop = () => {
     hero.classList.remove("anim");
     for (const animation of hero.getAnimations({ subtree: true })) animation.finish();
+    clearTimeout(timer);
     setPlaying(false);
-    schedule();
   };
   const applyMotionPreference = () => {
     button.hidden = reducedMotion.matches;
@@ -389,11 +389,16 @@ details > p { margin-left: 1.1rem; }
     visible = entry.isIntersecting;
     schedule();
   }).observe(hero);
+  // Hides the finished scene while the capture loads, so it does not flash before playing.
+  if (!reducedMotion.matches) hero.classList.add("anim");
   capture.decode().then(() => {
     reducedMotion.addEventListener("change", applyMotionPreference);
     applyMotionPreference();
     if (!reducedMotion.matches) play();
-  }, () => console.warn("Hero capture not loaded; showing the still scene."));
+  }, () => {
+    hero.classList.remove("anim");
+    console.warn("Hero capture not loaded; showing the still scene.");
+  });
 })();
 </script>
 
@@ -558,11 +563,11 @@ grep '\.iso$' SHA256SUMS | sha256sum -c</code></pre>
     <li><strong>Turn Secure Boot off</strong> in the computer's firmware.</li>
     <li><strong>Boot from the USB stick</strong> in the boot menu (F12, F11, F10, F8 or Esc), preferably through the UEFI entry; BIOS works too.</li>
     <li><strong>Try live mode.</strong> It goes straight in and asks for language, keyboard and theme. If asked to log in: user <code>bigwindowmaker</code>, password <code>big</code>. Nothing changes on disk until you install.</li>
-    <li><strong>Install</strong> from the installer icon, the first one in the Tabbed Dock. Calamares takes 5 to 15 minutes and needs no internet. Back up first: the erase disk option wipes the whole disk.</li>
+    <li><strong>Install</strong> from the <i>Install System</i> icon, in the Tabbed Dock. Calamares takes 5 to 15 minutes and needs no internet. Back up first: <i>Erase disk</i> wipes the whole disk.</li>
     <li><strong>Choose the session</strong> at login: <kbd>F2</kbd> switches between X11, Wayland and System Recovery.</li>
     <li><strong>Update</strong> everything, system and desktop, with one command:
 <pre tabindex="0"><code>sudo pacman -Syu</code></pre></li>
-    <li><strong>Need help?</strong> Ask on the <a href="https://forum.biglinux.com.br/t/big-windowmaker">BigLinux forum</a> or use <i>Session &gt; Report a problem</i>.</li>
+    <li><strong>Need help?</strong> Ask on the <a href="https://forum.biglinux.com.br/t/big-windowmaker">BigLinux forum</a> (in Portuguese) or use <i>Session &gt; Report a problem</i>.</li>
   </ol>
   <details>
     <summary>Main shortcuts</summary>
@@ -627,7 +632,7 @@ grep '\.iso$' SHA256SUMS | sha256sum -c</code></pre>
   <details><summary>The desktop does not open after login</summary>
     <p>At login, press <kbd>F2</kbd> until <i>System Recovery</i> appears and sign in with your password. It shows what is wrong, in the order worth fixing.</p></details>
   <details><summary>Can I install it alongside Windows?</summary>
-    <p>Yes. Back up, shrink the partition from Windows itself and choose manual partitioning: the root on Btrfs in the free space and the existing EFI partition at <code>/boot/efi</code>, without formatting it. Both systems must use the same mode, UEFI or BIOS.</p></details>
+    <p>Yes. Back up, shrink the partition from Windows itself and choose <i>Manual partitioning</i>: the root on Btrfs in the free space and the existing EFI partition at <code>/boot/efi</code>, without formatting it. Both systems must use the same mode, UEFI or BIOS.</p></details>
   <details><summary>How do I test it in a virtual machine?</summary>
     <p>In virt-manager or GNOME Boxes: 4 GiB of memory, 2 CPUs, a 40 GB disk and Virtio video. In VirtualBox: Arch Linux 64-bit and VMSVGA video with 128 MB.</p></details>
   <details><summary>How do I update?</summary>
@@ -639,8 +644,8 @@ grep '\.iso$' SHA256SUMS | sha256sum -c</code></pre>
 
 <footer>
   <p>Credits: Alfredo Kojima (Window Maker), Philipp Kaeser (wlmaker), Bruno Gonçalves (BigLinux), Tales A. Mendonça (BigCommunity), Rafael Ruscher and Barnabé Di Kartola (Big WindowMaker), and the BigLinux, BigCommunity, Window Maker and GNUstep communities.</p>
-  <p>Icons: <a href="https://github.com/window-maker/wmaker">Window Maker</a> (GPL), <a href="https://github.com/big-windowmaker/big-wm/tree/main/themes/icons">Big WindowMaker</a> (GPL) and the <a href="https://aiei.ch/gnustep/icons/icons.html">GNUstep Icon Distribution</a> by Andrew Lindesay (LGPL). Several of the Window Maker originals are by Marco van Hylckama Vlieg.</p>
-  <p>Free software: GPL-2.0-or-later for this site and in most <a href="https://github.com/big-windowmaker">repositories</a>, GPL-3.0 in some, such as build-iso and biglinux-livecd, and 0BSD in the PKGBUILDs.</p>
+  <p>Icons: <a href="https://github.com/window-maker/wmaker">Window Maker</a> (GPL), <a href="https://github.com/big-windowmaker/big-wm/tree/main/themes/icons">Big WindowMaker</a> (GPL) and the <a href="https://aiei.ch/gnustep/icons/icons.html">GNUstep Icon Distribution</a> by Andrew Lindesay (LGPL). Several of the Window Maker originals are by Marco van Hylckama Vlieg. Each program's icon follows its repository's license.</p>
+  <p>Free software: GPL-2.0-or-later for this site and in most <a href="https://github.com/big-windowmaker">repositories</a>, GPL-3.0 in some, such as build-iso and biglinux-livecd, Apache-2.0 in wlmaker and 0BSD in the PKGBUILDs.</p>
 </footer>
 <div class="resizebar" aria-hidden="true"><i></i><i></i><i></i></div>
 </div>

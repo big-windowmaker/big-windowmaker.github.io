@@ -185,14 +185,14 @@ footer { padding-bottom: 1rem; font-size: .875rem; }
 .stage .terminal code { display: block; padding: 1cqw 1.2cqw 2.4cqw; background: #111; color: #ddd; font-size: 1.5cqw; white-space: nowrap; }
 .stage .cursor { display: inline-block; width: .6em; height: 1.1em; background: #ddd; vertical-align: text-bottom; }
 .stage .caption { right: 9cqw; bottom: 2.6cqw; color: #fff; font-size: 1.9cqw; font-weight: bold; }
-.anim .app { transition: transform .7s cubic-bezier(.2, .8, .3, 1), opacity .4s; }
-.anim .dockapps img, .anim .clip { transition: transform .5s ease-out, opacity .3s; }
-.anim .dockapps img:nth-child(2) { transition-delay: .12s; }
-.anim .dockapps img:nth-child(3) { transition-delay: .24s; }
-.anim .dockapps img:nth-child(4) { transition-delay: .36s; }
-.anim .dockapps img:nth-child(5) { transition-delay: .48s; }
-.anim .dockapps img:nth-child(6) { transition-delay: .6s; }
-.anim .menu, .anim .terminal, .anim .caption { transition: opacity .3s; }
+.anim.show-window .app { transition: transform .7s cubic-bezier(.2, .8, .3, 1), opacity .4s; }
+.anim.show-dock :is(.dockapps img, .clip) { transition: transform .5s ease-out, opacity .3s; }
+.anim.show-dock .dockapps img:nth-child(2) { transition-delay: .12s; }
+.anim.show-dock .dockapps img:nth-child(3) { transition-delay: .24s; }
+.anim.show-dock .dockapps img:nth-child(4) { transition-delay: .36s; }
+.anim.show-dock .dockapps img:nth-child(5) { transition-delay: .48s; }
+.anim.show-dock .dockapps img:nth-child(6) { transition-delay: .6s; }
+.anim.show-menu .menu, .anim.show-terminal .terminal, .anim.show-caption .caption { transition: opacity .3s; }
 .anim:not(.show-window) .app { opacity: 0; transform: scale(.6); }
 .anim:not(.show-dock) .dockapps img { opacity: 0; transform: translateX(100%); }
 .anim:not(.show-dock) .clip { opacity: 0; transform: translateX(-100%); }
@@ -375,8 +375,8 @@ details > p { margin-left: 1.1rem; }
   const stop = () => {
     hero.classList.remove("anim");
     for (const animation of hero.getAnimations({ subtree: true })) animation.finish();
+    clearTimeout(timer);
     setPlaying(false);
-    schedule();
   };
   const applyMotionPreference = () => {
     button.hidden = reducedMotion.matches;
@@ -389,11 +389,16 @@ details > p { margin-left: 1.1rem; }
     visible = entry.isIntersecting;
     schedule();
   }).observe(hero);
+  // Hides the finished scene while the capture loads, so it does not flash before playing.
+  if (!reducedMotion.matches) hero.classList.add("anim");
   capture.decode().then(() => {
     reducedMotion.addEventListener("change", applyMotionPreference);
     applyMotionPreference();
     if (!reducedMotion.matches) play();
-  }, () => console.warn("Hero capture not loaded; showing the still scene."));
+  }, () => {
+    hero.classList.remove("anim");
+    console.warn("Hero capture not loaded; showing the still scene.");
+  });
 })();
 </script>
 
@@ -638,8 +643,8 @@ grep '\.iso$' SHA256SUMS | sha256sum -c</code></pre>
 
 <footer>
   <p>Créditos: Alfredo Kojima (Window Maker), Philipp Kaeser (wlmaker), Bruno Gonçalves (BigLinux), Tales A. Mendonça (BigCommunity), Rafael Ruscher e Barnabé Di Kartola (Big WindowMaker) e as comunidades BigLinux, BigCommunity, Window Maker e GNUstep.</p>
-  <p>Ícones: <a href="https://github.com/window-maker/wmaker">Window Maker</a> (GPL), <a href="https://github.com/big-windowmaker/big-wm/tree/main/themes/icons">Big WindowMaker</a> (GPL) e <a href="https://aiei.ch/gnustep/icons/icons.html">GNUstep Icon Distribution</a>, de Andrew Lindesay (LGPL). Vários dos originais do Window Maker são de Marco van Hylckama Vlieg.</p>
-  <p>Software livre: GPL-2.0-or-later neste site e na maioria dos <a href="https://github.com/big-windowmaker">repositórios</a>, GPL-3.0 em alguns, como build-iso e biglinux-livecd, e 0BSD nos PKGBUILDs.</p>
+  <p>Ícones: <a href="https://github.com/window-maker/wmaker">Window Maker</a> (GPL), <a href="https://github.com/big-windowmaker/big-wm/tree/main/themes/icons">Big WindowMaker</a> (GPL) e <a href="https://aiei.ch/gnustep/icons/icons.html">GNUstep Icon Distribution</a>, de Andrew Lindesay (LGPL). Vários dos originais do Window Maker são de Marco van Hylckama Vlieg. O ícone de cada programa segue a licença do repositório dele.</p>
+  <p>Software livre: GPL-2.0-or-later neste site e na maioria dos <a href="https://github.com/big-windowmaker">repositórios</a>, GPL-3.0 em alguns, como build-iso e biglinux-livecd, Apache-2.0 no wlmaker e 0BSD nos PKGBUILDs.</p>
 </footer>
 <div class="resizebar" aria-hidden="true"><i></i><i></i><i></i></div>
 </div>
