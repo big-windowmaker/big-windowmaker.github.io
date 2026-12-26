@@ -8,12 +8,18 @@ pelo GitHub Pages a partir da branch `main`.
 | `index.html` | Página em português |
 | `en/index.html` | A mesma página em inglês |
 | `404.html` | Página de erro, nos dois idiomas |
+| `icons/` | Ícones originais em TIFF, convertidos para PNG |
 
 Cada página é um arquivo único, com CSS e JavaScript embutidos, sem build,
-dependências, fontes externas ou rastreadores. As capturas, o logotipo e os
-ícones vêm dos repositórios [`.github`](https://github.com/big-windowmaker/.github/tree/main/profile/images)
-e [`big-wm`](https://github.com/big-windowmaker/big-wm/tree/main/themes): se um
-desses arquivos mudar de nome lá, o endereço precisa mudar aqui.
+dependências, fontes externas ou rastreadores. As capturas vêm do repositório
+[`.github`](https://github.com/big-windowmaker/.github/tree/main/profile/images),
+o logotipo e os ícones do desktop vêm do [`big-wm`](https://github.com/big-windowmaker/big-wm/tree/main/themes),
+e o ícone de cada programa vem do repositório dele: se um desses arquivos mudar
+de nome lá, o endereço precisa mudar aqui.
+
+O site usa só ícones originais e as recriações em SVG do `big-wm`. Um programa
+novo entra com o próprio ícone; um repositório sem ícone usa um do Window Maker
+ou do GNUstep que o represente ou, na falta dele, o `defaultapp.svg`.
 
 As duas páginas têm a mesma estrutura, os mesmos `id`, CSS e JavaScript. Toda
 mudança vai para as duas, no mesmo commit.
@@ -39,6 +45,14 @@ Rode `python3 -m http.server` na pasta e abra <http://localhost:8000/>. Veja as
 duas páginas em 360 px de largura e em tela larga, nos temas claro e escuro, só
 com o teclado e com a redução de movimento ligada.
 
-## Licença das imagens
+## Origem e licença dos ícones
 
-Os ícones e o logotipo são do `big-wm`, em GPL-2.0-or-later.
+| Origem | Licença |
+|---|---|
+| Logotipo e `themes/icons/svg` do `big-wm` | GPL-2.0-or-later |
+| Ícone de cada programa | A do repositório do programa |
+| `icons/windowmaker/`: `WPrefs.app/tiff` do [Window Maker](https://github.com/window-maker/wmaker), © 1998, 1999 Marco van Hylckama Vlieg; `dockclipdrawersection` é de Daniel Déchelotte | GPL-2.0-or-later ([texto](icons/windowmaker/COPYING)) |
+| `icons/gnustep-icons/`: [GNUstep Icon Distribution 1.0](https://aiei.ch/gnustep/icons/icons.html), © 2000 Andrew Lindesay | LGPL-2.1-or-later ([texto](icons/gnustep-icons/LICENSE)) |
+
+Os PNGs de `icons/` têm o nome e o tamanho do TIFF original. Os botões da barra
+de título repetem os pixels de `src/def_pixmaps.h`, do Window Maker.

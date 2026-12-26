@@ -116,7 +116,7 @@ pre code { font-size: inherit; overflow-wrap: normal; }
 }
 .titlebar > * { box-shadow: inset 1px 1px 0 #777, inset -1px -1px 0 #222; }
 .titlebar > :not(.name) { display: grid; flex: 0 0 1.375rem; place-items: center; }
-.titlebar svg { width: 60%; aspect-ratio: 1; fill: none; stroke: #fff; stroke-width: 1.6; }
+.titlebar svg { width: 10px; aspect-ratio: 1; fill: #fff; shape-rendering: crispEdges; }
 .titlebar .name { flex: 1; min-width: 0; overflow: hidden; border: solid #000; border-width: 0 1px; white-space: nowrap; }
 .resizebar { display: flex; height: 9px; border-top: 1px solid #000; }
 .resizebar i { flex: 1; box-shadow: var(--bevel); }
@@ -145,7 +145,7 @@ footer { padding-bottom: 1rem; font-size: .875rem; }
   border: 1px solid #000;
   box-shadow: var(--bevel);
 }
-.dock a { display: block; position: relative; width: var(--tile); height: var(--tile); color: var(--ink); }
+.dock a { display: grid; place-items: center; position: relative; width: var(--tile); height: var(--tile); }
 .dock a:hover { filter: brightness(1.12); }
 .dock a:focus-visible { outline: 3px solid #000; outline-offset: -3px; box-shadow: inset 0 0 0 5px #fff; }
 .dock a:focus-visible::after {
@@ -160,7 +160,8 @@ footer { padding-bottom: 1rem; font-size: .875rem; }
   font-size: .8125rem;
   white-space: nowrap;
 }
-.dock img, .dock svg { display: block; width: 78%; height: 78%; margin: 11%; }
+.dock img { width: min(48px, 78%); height: min(48px, 78%); object-fit: contain; }
+.dock b { position: absolute; right: 2px; bottom: 2px; padding: 0 3px; border: 1px solid #000; background: #fff; color: #000; font-size: .6875rem; line-height: 1.2; }
 
 /* Hero: the finished scene is the default; the script plays it once */
 .hero { position: relative; margin: 0 0 2.5rem; padding: 4px; border: 1px solid #000; box-shadow: var(--bevel); }
@@ -169,6 +170,7 @@ footer { padding-bottom: 1rem; font-size: .875rem; }
 .stage .app, .stage .menu, .stage .terminal { border: 1px solid #000; box-shadow: .5cqw .7cqw 1.4cqw rgb(0 0 0 / .45); }
 .stage .titlebar { font-size: 1.6cqw; line-height: 2.7cqw; }
 .stage .titlebar > :not(.name) { flex-basis: 2.7cqw; }
+.stage .titlebar svg { width: 45%; shape-rendering: auto; }
 .stage .app { left: 27cqw; top: 4cqw; width: 53cqw; }
 .stage .capture { position: relative; overflow: hidden; aspect-ratio: 684 / 593; background: #aaa; }
 .stage .capture img { position: absolute; top: -10.8%; left: -43.6%; width: 187.2%; max-width: none; height: auto; }
@@ -229,7 +231,7 @@ footer { padding-bottom: 1rem; font-size: .875rem; }
   font-weight: bold;
   text-decoration: none;
 }
-.button svg { width: 32px; height: 32px; margin-left: -.4rem; }
+.button img { width: 32px; height: 32px; margin-left: -.4rem; }
 .button:hover { filter: brightness(1.08); }
 .button:active { box-shadow: var(--sunken); }
 .note { max-width: 44rem; padding: .75rem 1rem; background: var(--well); box-shadow: var(--sunken); }
@@ -237,12 +239,15 @@ footer { padding-bottom: 1rem; font-size: .875rem; }
 table { width: 100%; border-collapse: collapse; margin: 0 0 1rem; }
 th, td { padding: .45rem 1rem .45rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
 thead th { font-size: .875rem; }
+.programs td { padding-block: .7rem; }
+.programs td:first-child { position: relative; padding-left: 2.75rem; }
+.programs img { position: absolute; top: .35rem; left: 0; width: 32px; height: 32px; object-fit: contain; }
 .files td:first-child { overflow-wrap: anywhere; }
 .files :is(th, td):last-child { padding-right: 0; text-align: right; white-space: nowrap; }
 
 .features { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2.25rem; max-width: none; padding: 0; list-style: none; }
-.features li { display: grid; grid-template-columns: 48px 1fr; column-gap: .9rem; align-content: start; margin: 0; }
-.features .tile { grid-row: span 2; width: 48px; height: 48px; padding: 5px; }
+.features li { display: grid; grid-template-columns: 58px 1fr; column-gap: .9rem; align-content: start; margin: 0; }
+.features .tile { grid-row: span 2; width: 58px; height: 58px; padding: 4px; object-fit: contain; }
 .features h3 { margin: 0 0 .2rem; font-size: 1rem; }
 .features p { margin: 0; font-size: .9375rem; }
 
@@ -288,29 +293,21 @@ details > p { margin-left: 1.1rem; }
 </head>
 <body>
 <svg class="drawings" aria-hidden="true">
-  <symbol id="icon-disc" viewBox="0 0 64 64"><circle cx="29" cy="29" r="24" fill="#e4e7ee" stroke="#222" stroke-width="1.5"/><path d="M29 29L10 14A24 24 0 0 1 25 5.3zM29 29l19 15a24 24 0 0 1-15 8.7z" fill="#9fc3e0"/><circle cx="29" cy="29" r="8" fill="#b4b4b4" stroke="#222" stroke-width="1.5"/><circle cx="29" cy="29" r="3" fill="#333"/><path d="M40 32h10v13h9L45 60 31 45h9z" fill="#2d85c6" stroke="#0b2a42" stroke-width="1.5"/></symbol>
-  <symbol id="icon-display" viewBox="0 0 64 64"><path d="M25 44h14v8h8v4H17v-4h8z" fill="#8c8c8c" stroke="#222" stroke-width="1.5"/><path d="M5 8h54v37H5z" fill="#d8d8d8" stroke="#222" stroke-width="1.5"/><path d="M10 13h44v27H10z" fill="#2d85c6"/><path d="M10 13h44L10 34z" fill="#fff" opacity=".25"/></symbol>
-  <symbol id="icon-miniaturize" viewBox="0 0 12 12"><path d="M1.5 1.5h9v9h-9zM1.5 3.5h9"/></symbol>
-  <symbol id="icon-close" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></symbol>
+  <symbol id="icon-miniaturize" viewBox="0 0 10 10"><path d="M0 0h10v10H0zM1 3v6h8V3z" fill-rule="evenodd"/></symbol>
+  <symbol id="icon-close" viewBox="0 0 10 10"><path d="M0 0h2v1h-2zM8 0h2v1h-2zM0 1h3v1h-3zM7 1h3v1h-3zM1 2h3v1h-3zM6 2h3v1h-3zM2 3h6v1h-6zM3 4h4v1h-4zM3 5h4v1h-4zM2 6h6v1h-6zM1 7h3v1h-3zM6 7h3v1h-3zM0 8h3v1h-3zM7 8h3v1h-3zM0 9h2v1h-2zM8 9h2v1h-2z"/></symbol>
 </svg>
 <a class="skip" href="#conteudo">Skip to content</a>
 
 <nav class="dock" aria-label="Dock">
   <a href="#inicio" title="Home" aria-label="Home"><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/logo/big-wm.svg" alt=""></a>
-  <a href="#download" title="Download" aria-label="Download"><svg aria-hidden="true"><use href="#icon-disc"/></svg></a>
+  <a href="#download" title="Download" aria-label="Download"><img src="../icons/gnustep-icons/FileIcon_CD.png" alt=""></a>
   <a href="#funcionalidades" title="Features" aria-label="Features"><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/apps.svg" alt=""></a>
-  <a href="#capturas" title="Screenshots" aria-label="Screenshots"><svg aria-hidden="true"><use href="#icon-display"/></svg></a>
+  <a href="#capturas" title="Screenshots" aria-label="Screenshots"><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/xv.svg" alt=""></a>
   <a href="#changelog" title="Changelog" aria-label="Changelog"><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/timer.svg" alt=""></a>
-  <a href="#howto" title="How-to" aria-label="How-to"><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/write.svg" alt=""></a>
-  <a href="#comunidade" title="Community and forum" aria-label="Community and forum">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 10h34v24H26l-10 9v-9H8z" fill="#e9c94f" stroke="#222" stroke-width="1.5"/><path d="M24 24h34v24h-6v9l-10-9H24z" fill="#f6f6f6" stroke="#222" stroke-width="1.5"/><path d="M30 32h22M30 39h15" stroke="#444" stroke-width="2.5"/></svg>
-  </a>
-  <a href="#contato" title="Contact" aria-label="Contact">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 20h52v34H8z" opacity=".35"/><path d="M5 16h52v34H5z" fill="#f4efda" stroke="#222" stroke-width="1.5"/><path d="M5 50l20-18m32 18L37 32" stroke="#8d8769" stroke-width="1.5"/><path d="M5 16l26 21 26-21z" fill="#fffdf2" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/><circle cx="31" cy="35" r="5" fill="#a8242a" stroke="#4c0c10"/></svg>
-  </a>
-  <a href="../" hreflang="pt-BR" title="Versão em português" aria-label="Versão em português" lang="pt-BR">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 6h48v32H8z" fill="#009739" stroke="#222" stroke-width="1.5"/><path d="M32 9l20 13-20 13-20-13z" fill="#fedd00"/><circle cx="32" cy="22" r="8" fill="#012169"/><path d="M24.5 20q8-1.5 15 4.5" fill="none" stroke="#fff" stroke-width="1.8"/><text x="32" y="59" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="bold" fill="currentColor">PT</text></svg>
-  </a>
+  <a href="#howto" title="How-to" aria-label="How-to"><img src="../icons/windowmaker/expert.png" alt=""></a>
+  <a href="#comunidade" title="Community and forum" aria-label="Community and forum"><img src="../icons/gnustep-icons/MailIcon_addresses.png" alt=""></a>
+  <a href="#contato" title="Contact" aria-label="Contact"><img src="../icons/gnustep-icons/MailIcon_create.png" alt=""></a>
+  <a href="../" hreflang="pt-BR" title="Versão em português" aria-label="Versão em português" lang="pt-BR"><img src="../icons/gnustep-icons/PrefsIcon_Localisation.png" alt=""><b>PT</b></a>
 </nav>
 
 <div class="window" id="inicio">
@@ -404,7 +401,7 @@ details > p { margin-left: 1.1rem; }
   <h2 id="introducao">Introduction</h2>
   <p><strong>Big WindowMaker</strong> is <a href="https://www.windowmaker.org/">Window Maker</a> as a complete desktop, on <a href="https://www.biglinux.com.br/">BigLinux</a> and <a href="https://communitybig.org/">BigCommunity</a>: the elegance of <a href="https://en.wikipedia.org/wiki/NeXTSTEP">NeXTSTEP</a> with the integration of a current system.</p>
   <div class="actions">
-    <a class="button" href="#download"><svg aria-hidden="true"><use href="#icon-disc"/></svg> Download the ISO</a>
+    <a class="button" href="#download"><img src="../icons/gnustep-icons/FileIcon_CD.png" alt=""> Download the ISO</a>
     <a class="button" href="#funcionalidades">See the features</a>
   </div>
   <p>The key features of Big WindowMaker are:</p>
@@ -451,37 +448,37 @@ details > p { margin-left: 1.1rem; }
 <section aria-labelledby="funcionalidades">
   <h2 id="funcionalidades">Features</h2>
   <ul class="features">
-    <li><svg class="tile" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 8h36v30h-36z" fill="#c9c9c9" stroke="#222" stroke-width="1.5"/><path d="M5 8h36v7h-36z"/><path d="M23 25h36v30h-36z" fill="#2d85c6" stroke="#222" stroke-width="1.5"/><path d="M23 25h36v7h-36z"/></svg><h3>Two sessions, the same look</h3>
+    <li><img class="tile" src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/logo/big-wm-wayland.svg" alt="" loading="lazy"><h3>Two sessions, the same look</h3>
       <p>Window Maker on X11 (default, stable) and wlmaker on Wayland (experimental), with the same theme, menus and shortcuts. <kbd>F2</kbd> switches at login, which remembers your choice.</p></li>
-    <li><img class="tile" src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/clip.svg" alt="" loading="lazy"><h3>Dock, Clip and dockapps</h3>
+    <li><img class="tile" src="../icons/windowmaker/dockclipdrawersection.png" alt="" loading="lazy"><h3>Dock, Clip and dockapps</h3>
       <p>Dock with clock, tray, volume, CPU, memory and network; Clip in the corner; and about 30 classic dockapps, such as wmcube, wmglobe, wmweather and wmmoonclock, in <i>Settings &gt; Dockapps</i>. Drag the icon of an open program to pin it to the Dock.</p></li>
-    <li><svg class="tile" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 9h54v46H5z" fill="#222"/><path d="M8 12h27v40H8z" fill="#2d85c6"/><path d="M38 12h18v18.5H38z" fill="#d8d8d8"/><path d="M38 33.5h18V52H38z" fill="#d8d8d8"/></svg><h3>WMake Zones</h3>
+    <li><img class="tile" src="https://raw.githubusercontent.com/big-windowmaker/wmake-zones/main/data/icons/wmake-zones.svg" alt="" loading="lazy"><h3>WMake Zones</h3>
       <p>Snap zones as you drag and automatic tiling (<kbd>Super+Shift+Z</kbd>), with multiple monitors and your own layouts. On Wayland, continuous Scrolling (<kbd>Super+Shift+R</kbd>) puts windows in columns on a strip that scrolls, with an overview, dynamic workspaces and touchpad gestures.</p></li>
-    <li><img class="tile" src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/tabbed-dock.svg" alt="" loading="lazy"><h3>Tabbed Dock</h3>
+    <li><img class="tile" src="https://raw.githubusercontent.com/big-windowmaker/tabbed-dock/main/data/icons/tabbed-dock.svg" alt="" loading="lazy"><h3>Tabbed Dock</h3>
       <p>A horizontal shelf with tabs, inspired by the OPENSTEP 4.0 beta: launchers, open windows, favorites and Trash.</p></li>
-    <li><img class="tile" src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/timer.svg" alt="" loading="lazy"><h3>Clock and Calendar</h3>
+    <li><img class="tile" src="https://raw.githubusercontent.com/big-windowmaker/big-wm-clock-calendar/main/data/big-wm-clock-calendar.svg" alt="" loading="lazy"><h3>Clock and Calendar</h3>
       <p>In the Dock, the time, the date and your next event; hovering opens the agenda. Day, week, month, year and agenda views, with local, ICS/WebCal and CalDAV calendars.</p></li>
-    <li><svg class="tile" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="#f6f6f6" stroke="#222" stroke-width="2"/><path d="M32 9a23 23 0 0 1 0 46z" fill="#222"/></svg><h3>Light or dark</h3>
+    <li><img class="tile" src="../icons/windowmaker/theme.png" alt="" loading="lazy"><h3>Light or dark</h3>
       <p><i>Appearance &gt; Light theme</i> or <i>Dark theme</i> changes windows, menus, Dock, GTK 2/3/4, libadwaita and Qt at once.</p></li>
-    <li><img class="tile" src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/draw.svg" alt="" loading="lazy"><h3>NeXTSTEP style everywhere</h3>
+    <li><img class="tile" src="../icons/windowmaker/appearance.png" alt="" loading="lazy"><h3>NeXTSTEP style everywhere</h3>
       <p>Window Maker title bars in GTK, Qt, Firefox and VSCodium, redrawn icons, and GRUB, Plymouth, login and lock screen in the same style.</p></li>
     <li><img class="tile" src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/notepad.svg" alt="" loading="lazy"><h3>Clipboard</h3>
       <p><kbd>Super+V</kbd> opens the history of text, images, files, links and HTML, with search, favorites, editing and a private mode. The <i>Recent</i> menu lists programs, files and folders.</p></li>
     <li><img class="tile" src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/magnify.svg" alt="" loading="lazy"><h3>Accessibility</h3>
       <p>Orca screen reader (<kbd>Super+Alt+S</kbd>), Narrator that reads the selected text aloud (<kbd>Alt+V</kbd>), magnifier (<kbd>Ctrl+Alt+wheel</kbd>) and on-screen keyboard.</p></li>
-    <li><svg class="tile" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 18h56v30H4z" fill="#dcdcdc" stroke="#222" stroke-width="1.5"/><path d="M9 25.5h47M9 33h47" stroke="#444" stroke-width="5" stroke-dasharray="5 2"/><path d="M9 40.5h5M18 40.5h28M50 40.5h5" stroke="#444" stroke-width="5"/></svg><h3>Big Keyboard</h3>
+    <li><img class="tile" src="https://raw.githubusercontent.com/big-windowmaker/big-keyboard/main/data/icons/big-keyboard.svg" alt="" loading="lazy"><h3>Big Keyboard</h3>
       <p>On-screen keyboard in ABNT2, US and US international, with Fn and emoji panels, on the lock screen too. Typing with a gamepad (Xbox, DualShock, DualSense, Steam Deck), an on-screen gamepad over games and remote touch from your phone (Moonlight + Sunshine).</p></li>
-    <li><svg class="tile" aria-hidden="true"><use href="#icon-display"/></svg><h3>Displays</h3>
+    <li><img class="tile" src="https://raw.githubusercontent.com/big-windowmaker/big-wm-display-resolution/main/data/big-wm-display-resolution.svg" alt="" loading="lazy"><h3>Displays</h3>
       <p>Resolution, arrangement and profiles, reverting automatically after 15 s if something goes wrong. Separate timers to turn off the display (X11), lock and suspend, without interrupting videos and games that ask to keep the screen on.</p></li>
-    <li><svg class="tile" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="18" fill="none" stroke="#222" stroke-width="16"/><circle cx="32" cy="32" r="18" fill="none" stroke="#f6f6f6" stroke-width="13"/><circle cx="32" cy="32" r="18" fill="none" stroke="#c3272e" stroke-width="13" stroke-dasharray="14.14 14.14" stroke-dashoffset="7.07"/></svg><h3>System recovery</h3>
+    <li><img class="tile" src="https://raw.githubusercontent.com/big-windowmaker/big-recovery/main/big-btrfs-snapshot/usr/share/icons/hicolor/scalable/apps/big-btrfs-snapshot.svg" alt="" loading="lazy"><h3>System recovery</h3>
       <p>A login session that finds a full disk, a missing connection, an interrupted update or a graphics fault and leads you to the fix. It resets the desktop while keeping what it replaces, with restore points and a tool to free up space.</p></li>
-    <li><img class="tile" src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/write.svg" alt="" loading="lazy"><h3>Report a problem</h3>
+    <li><img class="tile" src="../icons/gnustep-icons/ProjectCenter_Debug.png" alt="" loading="lazy"><h3>Report a problem</h3>
       <p><i>Session &gt; Report a problem</i> gathers versions, graphics card, displays and recent errors, without user name, computer name, folders, IPs or e-mails. You review the whole text; nothing is sent without you.</p></li>
-    <li><svg class="tile" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5l23 8v17c0 14-10 24-23 29C19 54 9 44 9 30V13z" fill="#2d85c6" stroke="#222" stroke-width="2"/><path d="M32 5l23 8v17c0 14-10 24-23 29z" opacity=".2"/><path d="M20 31l9 9 16-18" fill="none" stroke="#fff" stroke-width="6"/></svg><h3>Security and a solid base</h3>
+    <li><img class="tile" src="../icons/gnustep-icons/FileIcon_NFS_SGI.png" alt="" loading="lazy"><h3>Security and a solid base</h3>
       <p>Firewall on, HTTPS-only mirrors, Btrfs with <code>@</code> and <code>@home</code>, and zram. The installer works offline and sets up NVIDIA, Broadcom and virtual machine drivers.</p></li>
-    <li><svg class="tile" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 8h48v48H8z" fill="#8f8f8f" stroke="#222" stroke-width="1.5"/><path d="M14 11h36v36H14z" fill="#ececec"/><path d="M37 17a13 13 0 1 0 6 19 11.5 11.5 0 0 1-6-19z" fill="#3b3f6b"/></svg><h3>Sun Type 6 USB keyboard</h3>
+    <li><img class="tile" src="../icons/windowmaker/keyboard.png" alt="" loading="lazy"><h3>Sun Type 6 USB keyboard</h3>
       <p>With the optional <code>big-wm-sun-type6</code> package, Copy, Paste, Undo, Find and the other special keys act on the focused program, and the moon key locks the screen. Volume and brightness from any keyboard show on screen.</p></li>
-    <li><svg class="tile" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 5v54M28 5v54M36 5v54M44 5v54M5 20h54M5 28h54M5 36h54M5 44h54" stroke="#777" stroke-width="3"/><path d="M12 12h40v40H12z" fill="#262626" stroke="#000"/><circle cx="19" cy="19" r="2.5" fill="#999"/><path d="M20 40l8-9 6 5 10-13" fill="none" stroke="#5fc46a" stroke-width="3.5"/></svg><h3>Truly lightweight</h3>
+    <li><img class="tile" src="../icons/gnustep-icons/FileIcon_unknownApp.png" alt="" loading="lazy"><h3>Truly lightweight</h3>
       <p>About 300 MiB in the X11 session (PSS) and 950 MiB for the whole system, five minutes after login, on a 4 GiB virtual machine. It runs on a Celeron 847 from 2011.</p></li>
   </ul>
 </section>
@@ -503,24 +500,26 @@ details > p { margin-left: 1.1rem; }
 
 <section aria-labelledby="programas">
   <h2 id="programas">Programs and repositories</h2>
-  <table>
+  <table class="programs">
     <thead><tr><th scope="col">Repository</th><th scope="col">What it is</th></tr></thead>
     <tbody>
-      <tr><td><a href="https://github.com/big-windowmaker/big-wm">big-wm</a></td><td>Sessions, default configuration, themes and desktop integration</td></tr>
-      <tr><td><a href="https://github.com/big-windowmaker/packages">packages</a></td><td>PKGBUILDs: Window Maker, wlmaker, wmake-zones and dockapps</td></tr>
-      <tr><td><a href="https://github.com/big-windowmaker/wmake-zones">wmake-zones</a></td><td>Snap zones, tiling and Scrolling</td></tr>
-      <tr><td><a href="https://github.com/big-windowmaker/tabbed-dock">tabbed-dock</a></td><td>Horizontal dock with tabs</td></tr>
-      <tr><td><a href="https://github.com/big-windowmaker/big-wm-clock-calendar">big-wm-clock-calendar</a></td><td>Dock Clock and Calendar, with ICS and CalDAV agenda</td></tr>
-      <tr><td><a href="https://github.com/big-windowmaker/big-keyboard">big-keyboard</a></td><td>Virtual keyboard, gamepad typing and on-screen gamepad</td></tr>
-      <tr><td><a href="https://github.com/big-windowmaker/big-wm-display-resolution">big-wm-display-resolution</a></td><td>Displays, profiles, safe revert and inactivity</td></tr>
-      <tr><td><a href="https://github.com/big-windowmaker/big-recovery">big-recovery</a></td><td>System recovery, restore points and freeing up space</td></tr>
-      <tr><td><a href="https://github.com/big-windowmaker/big-trust-alt">big-trust-alt</a></td><td>Open Windows programs safely and find Linux alternatives</td></tr>
-      <tr><td><a href="https://github.com/big-windowmaker/keyboard-sun-microsystem-model-type-6">keyboard-sun-microsystem-model-type-6</a></td><td>Sun Type 6 USB keyboard</td></tr>
-      <tr><td><a href="https://github.com/big-windowmaker/repo">repo</a></td><td>Signed pacman repository <code>[big-wm]</code></td></tr>
-      <tr><td><a href="https://github.com/big-windowmaker/build-iso">build-iso</a></td><td>ISO build and tests in QEMU (BIOS and UEFI) and Calamares</td></tr>
-      <tr><td><a href="https://github.com/big-windowmaker/iso-profiles">iso-profiles</a>, <a href="https://github.com/big-windowmaker/biglinux-livecd">biglinux-livecd</a></td><td>Edition profile, live session and installer</td></tr>
-      <tr><td><a href="https://github.com/big-windowmaker/wmaker">wmaker</a>, <a href="https://github.com/big-windowmaker/wlmaker">wlmaker</a></td><td>Forks for the fixes sent to the original projects</td></tr>
-      <tr><td><a href="https://github.com/big-windowmaker/.github">.github</a></td><td>Organization profile, architecture and planning</td></tr>
+      <tr><td><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/logo/big-wm.svg" alt="" loading="lazy"><a href="https://github.com/big-windowmaker/big-wm">big-wm</a></td><td>Sessions, default configuration, themes and desktop integration</td></tr>
+      <tr><td><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/defaultapp.svg" alt="" loading="lazy"><a href="https://github.com/big-windowmaker/packages">packages</a></td><td>PKGBUILDs: Window Maker, wlmaker, wmake-zones and dockapps</td></tr>
+      <tr><td><img src="https://raw.githubusercontent.com/big-windowmaker/wmake-zones/main/data/icons/wmake-zones.svg" alt="" loading="lazy"><a href="https://github.com/big-windowmaker/wmake-zones">wmake-zones</a></td><td>Snap zones, tiling and Scrolling</td></tr>
+      <tr><td><img src="https://raw.githubusercontent.com/big-windowmaker/tabbed-dock/main/data/icons/tabbed-dock.svg" alt="" loading="lazy"><a href="https://github.com/big-windowmaker/tabbed-dock">tabbed-dock</a></td><td>Horizontal dock with tabs</td></tr>
+      <tr><td><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm-clock-calendar/main/data/big-wm-clock-calendar.svg" alt="" loading="lazy"><a href="https://github.com/big-windowmaker/big-wm-clock-calendar">big-wm-clock-calendar</a></td><td>Dock Clock and Calendar, with ICS and CalDAV agenda</td></tr>
+      <tr><td><img src="https://raw.githubusercontent.com/big-windowmaker/big-keyboard/main/data/icons/big-keyboard.svg" alt="" loading="lazy"><a href="https://github.com/big-windowmaker/big-keyboard">big-keyboard</a></td><td>Virtual keyboard, gamepad typing and on-screen gamepad</td></tr>
+      <tr><td><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm-display-resolution/main/data/big-wm-display-resolution.svg" alt="" loading="lazy"><a href="https://github.com/big-windowmaker/big-wm-display-resolution">big-wm-display-resolution</a></td><td>Displays, profiles, safe revert and inactivity</td></tr>
+      <tr><td><img src="https://raw.githubusercontent.com/big-windowmaker/big-recovery/main/big-btrfs-snapshot/usr/share/icons/hicolor/scalable/apps/big-btrfs-snapshot.svg" alt="" loading="lazy"><a href="https://github.com/big-windowmaker/big-recovery">big-recovery</a></td><td>System recovery, restore points and freeing up space</td></tr>
+      <tr><td><img src="https://raw.githubusercontent.com/big-windowmaker/big-trust-alt/main/data/icons/hicolor/scalable/apps/io.github.big_windowmaker.BigTrustAlt.svg" alt="" loading="lazy"><a href="https://github.com/big-windowmaker/big-trust-alt">big-trust-alt</a></td><td>Open Windows programs safely and find Linux alternatives</td></tr>
+      <tr><td><img src="../icons/windowmaker/keyboard.png" alt="" loading="lazy"><a href="https://github.com/big-windowmaker/keyboard-sun-microsystem-model-type-6">keyboard-sun-microsystem-model-type-6</a></td><td>Sun Type 6 USB keyboard</td></tr>
+      <tr><td><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/defaultapp.svg" alt="" loading="lazy"><a href="https://github.com/big-windowmaker/repo">repo</a></td><td>Signed pacman repository <code>[big-wm]</code></td></tr>
+      <tr><td><img src="../icons/gnustep-icons/FileIcon_CD.png" alt="" loading="lazy"><a href="https://github.com/big-windowmaker/build-iso">build-iso</a></td><td>ISO build and tests in QEMU (BIOS and UEFI) and Calamares</td></tr>
+      <tr><td><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/defaultapp.svg" alt="" loading="lazy"><a href="https://github.com/big-windowmaker/iso-profiles">iso-profiles</a></td><td>Edition profile</td></tr>
+      <tr><td><img src="https://raw.githubusercontent.com/big-windowmaker/biglinux-livecd/main/biglinux-livecd/usr/share/icons/hicolor/scalable/apps/icon-big-hd-install.svg" alt="" loading="lazy"><a href="https://github.com/big-windowmaker/biglinux-livecd">biglinux-livecd</a></td><td>Live session and installer</td></tr>
+      <tr><td><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/gnustep.svg" alt="" loading="lazy"><a href="https://github.com/big-windowmaker/wmaker">wmaker</a></td><td>Window Maker fork, for the fixes sent to the original project</td></tr>
+      <tr><td><img src="https://raw.githubusercontent.com/big-windowmaker/wlmaker/main/share/wlmaker.svg" alt="" loading="lazy"><a href="https://github.com/big-windowmaker/wlmaker">wlmaker</a></td><td>wlmaker fork, for the fixes sent to the original project</td></tr>
+      <tr><td><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/icons/svg/defaultapp.svg" alt="" loading="lazy"><a href="https://github.com/big-windowmaker/.github">.github</a></td><td>Organization profile, architecture and planning</td></tr>
     </tbody>
   </table>
 </section>
@@ -640,6 +639,7 @@ grep '\.iso$' SHA256SUMS | sha256sum -c</code></pre>
 
 <footer>
   <p>Credits: Alfredo Kojima (Window Maker), Philipp Kaeser (wlmaker), Bruno Gonçalves (BigLinux), Tales A. Mendonça (BigCommunity), Rafael Ruscher and Barnabé Di Kartola (Big WindowMaker), and the BigLinux, BigCommunity, Window Maker and GNUstep communities.</p>
+  <p>Icons: <a href="https://github.com/window-maker/wmaker">Window Maker</a> (GPL), <a href="https://github.com/big-windowmaker/big-wm/tree/main/themes/icons">Big WindowMaker</a> (GPL) and the <a href="https://aiei.ch/gnustep/icons/icons.html">GNUstep Icon Distribution</a> by Andrew Lindesay (LGPL). Several of the Window Maker originals are by Marco van Hylckama Vlieg.</p>
   <p>Free software: GPL-2.0-or-later in most <a href="https://github.com/big-windowmaker">repositories</a>, GPL-3.0 in some, such as build-iso and biglinux-livecd, and 0BSD in the PKGBUILDs.</p>
 </footer>
 <div class="resizebar" aria-hidden="true"><i></i><i></i><i></i></div>
