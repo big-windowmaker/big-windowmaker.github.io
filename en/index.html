@@ -378,10 +378,9 @@ details > p { margin-left: 1.1rem; }
     setPlaying(false);
     schedule();
   };
-  const start = () => {
+  const applyMotionPreference = () => {
     button.hidden = reducedMotion.matches;
     if (reducedMotion.matches) stop();
-    else play();
   };
 
   button.addEventListener("click", () => (hero.classList.contains("playing") ? stop() : play()));
@@ -391,8 +390,9 @@ details > p { margin-left: 1.1rem; }
     schedule();
   }).observe(hero);
   capture.decode().then(() => {
-    reducedMotion.addEventListener("change", start);
-    start();
+    reducedMotion.addEventListener("change", applyMotionPreference);
+    applyMotionPreference();
+    if (!reducedMotion.matches) play();
   }, () => console.warn("Hero capture not loaded; showing the still scene."));
 })();
 </script>
