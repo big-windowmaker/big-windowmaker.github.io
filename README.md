@@ -7,11 +7,15 @@ pelo GitHub Pages a partir da branch `main`.
 |---|---|
 | `index.html` | Página em português |
 | `en/index.html` | A mesma página em inglês |
+| `dockapps/index.html`, `en/dockapps/index.html` | Catálogo de dockapps, nos dois idiomas: **escritos pelo `generate.py`** |
+| `dockapps/dockapps.json` | Os dados do catálogo: nome, situação, textos, imagem e links |
+| `dockapps/generate.py` | Escreve as duas páginas do catálogo |
+| `dockapps/img/` | A imagem de cada dockapp, em 64×64 |
 | `404.html` | Página de erro, nos dois idiomas |
 | `icons/` | Ícones originais em TIFF, convertidos para PNG |
 | `LICENSE` | GPL, versão 2 |
 
-Cada página é um arquivo único, com CSS e JavaScript embutidos, sem build,
+Cada página é um arquivo único, com CSS e JavaScript embutidos, sem
 dependências, fontes externas ou rastreadores. As capturas vêm do repositório
 [`.github`](https://github.com/big-windowmaker/.github/tree/main/profile/images),
 o logotipo e os ícones do desktop vêm do [`big-wm`](https://github.com/big-windowmaker/big-wm/tree/main/themes),
@@ -22,8 +26,24 @@ O site usa só ícones originais e as recriações em SVG do `big-wm`. Um progra
 novo entra com o próprio ícone; um repositório sem ícone usa um do Window Maker
 ou do GNUstep que o represente ou, na falta dele, o `defaultapp.svg`.
 
-As duas páginas têm a mesma estrutura, os mesmos `id`, CSS e JavaScript. Toda
+As duas páginas iniciais têm a mesma estrutura, os mesmos `id`, CSS e JavaScript. Toda
 mudança vai para as duas, no mesmo commit.
+
+## O catálogo de dockapps
+
+Mude o `dockapps/dockapps.json` (dados) ou o `dockapps/generate.py` (textos e
+aparência da página) e rode `python3 dockapps/generate.py`, que só precisa do
+Python. O CSS comum vem do `index.html`: se ele mudar, rode de novo.
+
+O `id` é o mesmo do catálogo da
+[Central de DockApps](https://github.com/big-windowmaker/big-wm-dockapp-center)
+quando `state` é `package` ou `source`; é o que o endereço `big-wm-dockapp:ID`
+abre. Os outros valores de `state` são `manual`, `obsolete`, `library`, `lost` e
+`archive`,
+com o significado que aparece na página.
+
+Quando a Central 0.2.0 for publicada, tire do `generate.py` o aviso de que ela
+ainda não foi, nos dois idiomas.
 
 ## A cada release
 
@@ -56,6 +76,7 @@ Os textos, o HTML, o CSS e o JavaScript deste site são livres, sob a
 | Logotipo e `themes/icons/svg` do `big-wm` | GPL-2.0-or-later |
 | Ícone de cada programa | A do repositório do programa |
 | `icons/windowmaker/`: `WPrefs.app/tiff` do [Window Maker](https://github.com/window-maker/wmaker), © 1998, 1999 Marco van Hylckama Vlieg; `dockclipdrawersection` é de Daniel Déchelotte | GPL-2.0-or-later ([texto](icons/windowmaker/COPYING)) |
+| `dockapps/img/`: prévias da Central, capturas do [DockApps.net](https://www.dockapps.net/) e imagens do código-fonte de cada dockapp | A de cada dockapp |
 | `icons/gnustep-icons/`: [GNUstep Icon Distribution 1.0](https://aiei.ch/gnustep/icons/icons.html), © 2000 Andrew Lindesay | LGPL-2.1-or-later ([texto](icons/gnustep-icons/LICENSE)) |
 
 Os PNGs de `icons/` têm o nome e o tamanho do TIFF original. Os botões da barra
