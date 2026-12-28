@@ -74,7 +74,7 @@ PT = {
   </ul>
   <h3 id="instalar">Como instalar</h3>
   <ol>
-    <li>Tenha a <a href="{center}/releases">Central de DockApps</a> na versão 0.2.0 ou mais nova. Ela ainda não foi publicada: até lá, os botões “Instalar pela Central” não abrem nada.</li>
+    <li>Tenha a <a href="{center}/releases">Central de DockApps</a> na versão 0.2.0 ou mais nova. No Big WindowMaker, ela chega com <code>sudo pacman -Syu big-wm-dockapp-center</code>; depois, saia e entre na sessão.</li>
     <li>Clique em <b>Instalar pela Central</b> na ficha. A Central abre no dockapp escolhido e mostra a prévia; nada é instalado sem você confirmar.</li>
     <li>Use <b>Adicionar ao Dock</b> ou <b>Adicionar ao Clip</b>, quantas vezes quiser.</li>
   </ol>
@@ -157,7 +157,7 @@ EN = {
   </ul>
   <h3 id="instalar">How to install</h3>
   <ol>
-    <li>Have the <a href="{center}/releases">DockApp Center</a>, version 0.2.0 or newer. It is not published yet: until then, the “Install with the Center” buttons open nothing.</li>
+    <li>Have the <a href="{center}/releases">DockApp Center</a>, version 0.2.0 or newer. On Big WindowMaker, get it with <code>sudo pacman -Syu big-wm-dockapp-center</code>, then log out and back in.</li>
     <li>Click <b>Install with the Center</b> in an entry. The Center opens on that dockapp and shows its preview; nothing is installed until you confirm.</li>
     <li>Use <b>Add to the Dock</b> or <b>Add to the Clip</b>, as many times as you like.</li>
   </ol>
