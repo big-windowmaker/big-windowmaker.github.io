@@ -42,9 +42,6 @@ abre. Os outros valores de `state` são `manual`, `obsolete`, `library`, `lost` 
 `archive`,
 com o significado que aparece na página.
 
-Quando a Central 0.2.0 for publicada, tire do `generate.py` o aviso de que ela
-ainda não foi, nos dois idiomas.
-
 ## A cada release
 
 A fonte da verdade é o [perfil da organização](https://github.com/big-windowmaker)
