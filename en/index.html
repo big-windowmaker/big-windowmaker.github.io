@@ -426,17 +426,17 @@ details > p { margin-left: 1.1rem; }
 
 <section aria-labelledby="download">
   <h2 id="download">Download</h2>
-  <p>The current version is <strong>RC 4</strong>, from December 29, 2026, with kernel 6.18: the candidate for the final release. The ISO is 5.0 GiB (5.4 GB) and, because of GitHub's file size limit, comes in three parts. Download all the files into the same folder.</p>
+  <p>The current version is <strong>RC 4</strong>, from December 30, 2026, with kernel 6.18: the candidate for the final release. The ISO is 5.0 GiB (5.4 GB) and, because of GitHub's file size limit, comes in three parts. Download all the files into the same folder.</p>
   <table class="files">
     <thead><tr><th scope="col">File</th><th scope="col">Size</th></tr></thead>
     <tbody>
-      <tr><td><a href="https://github.com/big-windowmaker/build-iso/releases/download/big-windowmaker_RC4_2026-12-29_k618-r121/big-windowmaker_RC4_2026-12-29_k618-r121.iso.7z.001">big-windowmaker_RC4_2026-12-29_k618-r121.iso.7z.001</a></td><td>2.10 GB</td></tr>
-      <tr><td><a href="https://github.com/big-windowmaker/build-iso/releases/download/big-windowmaker_RC4_2026-12-29_k618-r121/big-windowmaker_RC4_2026-12-29_k618-r121.iso.7z.002">big-windowmaker_RC4_2026-12-29_k618-r121.iso.7z.002</a></td><td>2.10 GB</td></tr>
-      <tr><td><a href="https://github.com/big-windowmaker/build-iso/releases/download/big-windowmaker_RC4_2026-12-29_k618-r121/big-windowmaker_RC4_2026-12-29_k618-r121.iso.7z.003">big-windowmaker_RC4_2026-12-29_k618-r121.iso.7z.003</a></td><td>1.18 GB</td></tr>
-      <tr><td><a href="https://github.com/big-windowmaker/build-iso/releases/download/big-windowmaker_RC4_2026-12-29_k618-r121/SHA256SUMS">SHA256SUMS</a></td><td>1 kB</td></tr>
+      <tr><td><a href="https://github.com/big-windowmaker/build-iso/releases/download/big-windowmaker_RC4_2026-12-30_k618-r123/big-windowmaker_RC4_2026-12-30_k618-r123.iso.7z.001">big-windowmaker_RC4_2026-12-30_k618-r123.iso.7z.001</a></td><td>2.10 GB</td></tr>
+      <tr><td><a href="https://github.com/big-windowmaker/build-iso/releases/download/big-windowmaker_RC4_2026-12-30_k618-r123/big-windowmaker_RC4_2026-12-30_k618-r123.iso.7z.002">big-windowmaker_RC4_2026-12-30_k618-r123.iso.7z.002</a></td><td>2.10 GB</td></tr>
+      <tr><td><a href="https://github.com/big-windowmaker/build-iso/releases/download/big-windowmaker_RC4_2026-12-30_k618-r123/big-windowmaker_RC4_2026-12-30_k618-r123.iso.7z.003">big-windowmaker_RC4_2026-12-30_k618-r123.iso.7z.003</a></td><td>1.18 GB</td></tr>
+      <tr><td><a href="https://github.com/big-windowmaker/build-iso/releases/download/big-windowmaker_RC4_2026-12-30_k618-r123/SHA256SUMS">SHA256SUMS</a></td><td>1 kB</td></tr>
     </tbody>
   </table>
-  <p>ISO SHA-256: <code>2dc35214c1641487aa9b2c2968d826a42f7764b287136e05bbac13f5c816ee9b</code></p>
+  <p>ISO SHA-256: <code>37157ca2fa2a387cfad1bb44099f1987be8e8dcd2efa8577241f39898e097686</code></p>
   <p class="note"><strong>Turn Secure Boot off</strong> in the firmware before booting from the USB stick: the ISO does not include the signed loader it requires. Back up before installing.</p>
   <p>The ISOs are published as <em>pre-releases</em>, which GitHub's “latest” shortcut ignores. To check for a newer version, open the <a href="https://github.com/big-windowmaker/build-iso/releases">release list</a>.</p>
   <h3>Requirements</h3>
@@ -535,8 +535,8 @@ details > p { margin-left: 1.1rem; }
 <section aria-labelledby="changelog">
   <h2 id="changelog">Changelog</h2>
   <dl class="changelog">
-    <dt>RC 4 <time datetime="2026-12-29">Dec 29, 2026</time></dt>
-    <dd>Every window fits 1024×768, Big WM FileViewer replaces Thunar, DockApp Center, shortcuts shown in the root menu and the Magnifier in both sessions. The installer uses Btrfs again. big-wm 1.6.0.</dd>
+    <dt>RC 4 <time datetime="2026-12-30">Dec 30, 2026</time></dt>
+    <dd>Every window fits 1024×768, Big WM FileViewer replaces Thunar, DockApp Center, shortcuts shown in the root menu and the Magnifier in both sessions. The installer uses Btrfs again. The ISO rebuilt right after it brings automatic login working in both sessions, file types and password prompts in the chosen language, and Clip icons always in view on Wayland. big-wm 1.6.1.</dd>
     <dt>RC 3 <time datetime="2026-12-25">Dec 25, 2026</time></dt>
     <dd>System recovery rebuilt for Big WindowMaker, a login that returns to your session afterwards, Thunar dragging files into Flatpaks and a more stable Wayland session. big-wm 1.4.2.</dd>
     <dt>RC 2 <time datetime="2026-12-20">Dec 20, 2026</time></dt>
@@ -561,7 +561,7 @@ details > p { margin-left: 1.1rem; }
     <li><strong>Download</strong> the three <code>.7z</code> parts and <code>SHA256SUMS</code> into the same folder.</li>
     <li><strong>Verify and join.</strong> On Linux, with the <code>7zip</code> package installed:
 <pre tabindex="0"><code>grep '\.7z\.' SHA256SUMS | sha256sum -c
-7z x big-windowmaker_RC4_2026-12-29_k618-r121.iso.7z.001
+7z x big-windowmaker_RC4_2026-12-30_k618-r123.iso.7z.001
 grep '\.iso$' SHA256SUMS | sha256sum -c</code></pre>
       On Windows, use <a href="https://www.7-zip.org/">7-Zip</a> &gt; <i>Extract here</i> on part <code>.001</code> and compare with <code>Get-FileHash</code> in PowerShell. On macOS, <code>brew install sevenzip</code>, <code>7zz x</code> and <code>shasum -a 256</code>.</li>
     <li><strong>Write it to a USB stick</strong> of 8 GB with <a href="https://etcher.balena.io/">balenaEtcher</a>, <a href="https://www.ventoy.net/">Ventoy</a>, <a href="https://rufus.ie/">Rufus</a> (in DD Image mode) or <code>dd</code>. The data on the stick is erased.</li>
